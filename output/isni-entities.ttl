@@ -371,10 +371,10 @@ isni:0000000055099803 a schema:Person ;
         wd:Q713200 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00147744943" ],
+            schema:value "00147745156" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00147745156" ],
+            schema:value "00147744943" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
             schema:value "00152599647" ] ;
@@ -498,13 +498,13 @@ isni:0000000055573421 a schema:Person ;
         wd:Q713200 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
+            schema:value "00476088715" ],
+        [ a schema:PropertyValue ;
+            schema:propertyID "IPI" ;
             schema:value "00476089026" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00476089222" ],
-        [ a schema:PropertyValue ;
-            schema:propertyID "IPI" ;
-            schema:value "00476088715" ] ;
+            schema:value "00476089222" ] ;
     schema:name "Teddy Geiger" ;
     schema:sameAs <http://musicbrainz.org/artist/e54820fc-02c2-46be-ab4c-593dfd63dc44> ;
     schema:url <http://teddygeiger.com/>,
@@ -980,10 +980,10 @@ isni:0000000073636852 a schema:Person ;
         wd:Q713200 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00235685940" ],
+            schema:value "00235686055" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00235686055" ] ;
+            schema:value "00235685940" ] ;
     schema:name "France D’Amour" ;
     schema:sameAs <http://musicbrainz.org/artist/550b5eea-4202-4037-9fae-66fc7ae77340> ;
     schema:url <http://www.francedamour.com/> .
@@ -1615,10 +1615,10 @@ isni:0000000073754306 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00070924970" ],
+            schema:value "00070924872" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00070924872" ] ;
+            schema:value "00070924970" ] ;
     schema:memberOf isni:000000012348742X ;
     schema:name "Geddy Lee" ;
     schema:sameAs <http://musicbrainz.org/artist/283fb96d-1f5c-4b74-9bea-3e4504f07fa3> .
@@ -3063,10 +3063,10 @@ isni:0000000078518484 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00504377760" ],
+            schema:value "00504377662" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00504377662" ] ;
+            schema:value "00504377760" ] ;
     schema:name "Charlie Winston" ;
     schema:sameAs <http://musicbrainz.org/artist/983d4f8f-473e-4091-8394-415c105c4656> ;
     schema:url <http://www.charliewinston.com/> .
@@ -3169,13 +3169,13 @@ isni:0000000078892409 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00246129768" ],
+            schema:value "00428409747" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
             schema:value "00246129866" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00428409747" ] ;
+            schema:value "00246129768" ] ;
     schema:name "Bruce Guthro" ;
     schema:sameAs <http://musicbrainz.org/artist/68915496-42f9-40bc-88b9-da3f0d308f52> ;
     schema:url <http://www.bruceguthro.com/> .
@@ -3479,10 +3479,10 @@ isni:0000000080156697 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00263879815" ],
+            schema:value "00263879913" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00263879913" ],
+            schema:value "00263879815" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
             schema:value "00266609639" ],
@@ -4021,7 +4021,7 @@ isni:0000000083890598 a schema:Person ;
         "David",
         "David Clayton Thomas",
         "David Clayton- Thomas",
-        "David Clayton-Thomas",
+        "David Clayton‐Thomas",
         "David Henry Thomsett" ;
     schema:birthDate "1941-09-13"^^xsd:date ;
     schema:deathDate "2026-06-24"^^xsd:date ;
@@ -4031,11 +4031,11 @@ isni:0000000083890598 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00063483767" ],
+            schema:value "00063483669" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00063483669" ] ;
-    schema:name "David Clayton‐Thomas" ;
+            schema:value "00063483767" ] ;
+    schema:name "David Clayton-Thomas" ;
     schema:sameAs <http://musicbrainz.org/artist/12636e82-b355-422b-82a0-ad0204260db8> ;
     schema:url <http://www.davidclaytonthomas.com/> .
 
@@ -4670,6 +4670,15 @@ isni:0000000103512093 a schema:Organization ;
         "CanStage (Troupe de théâtre)",
         "Canadian Stage (Troupe de théâtre)" ;
     schema:name "Canadian Stage Company" .
+
+isni:0000000103668506 a schema:Organization ;
+    schema:address [ a schema:PostalAddress ;
+            schema:addressCountry "CA" ] ;
+    schema:alternateName "I.M.E",
+        "IME" ;
+    schema:name "I Mother Earth" ;
+    schema:sameAs <http://musicbrainz.org/artist/22950fa6-84b4-45c2-8065-f198d820628c> ;
+    schema:url <http://imotherearth.ca/> .
 
 isni:0000000104206549 a schema:Organization ;
     schema:address [ a schema:PostalAddress ;
@@ -5969,10 +5978,10 @@ isni:0000000114766857 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00132908386" ],
+            schema:value "00132908484" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00132908484" ] ;
+            schema:value "00132908386" ] ;
     schema:name "Lara Fabian" ;
     schema:sameAs <http://musicbrainz.org/artist/7a1daf7f-b972-4808-bc03-2e1e3a79dce0> ;
     schema:url <http://larafabian.com/> .
@@ -6384,10 +6393,10 @@ isni:0000000117612191 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00001757215" ],
+            schema:value "00120833508" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00120833508" ] ;
+            schema:value "00001757215" ] ;
     schema:memberOf isni:0000000106573801 ;
     schema:name "Randy Bachman" ;
     schema:sameAs <http://musicbrainz.org/artist/9c102db7-a04d-4530-a83c-4cd169b99f68> ;
@@ -6837,19 +6846,19 @@ isni:0000000119586652 a schema:Organization ;
     schema:foundingDate "2002"^^xsd:gYear ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00287196715" ],
-        [ a schema:PropertyValue ;
-            schema:propertyID "IPI" ;
-            schema:value "00503648466" ],
+            schema:value "00288827013" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
             schema:value "00287202268" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00288827013" ],
+            schema:value "00264227473" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00264227473" ] ;
+            schema:value "00287196715" ],
+        [ a schema:PropertyValue ;
+            schema:propertyID "IPI" ;
+            schema:value "00503648466" ] ;
     schema:name "Le Vent du Nord" ;
     schema:sameAs <http://musicbrainz.org/artist/39b2c0db-1837-4e1b-b3d1-dcb6f9425cfe> ;
     schema:url <http://www.leventdunord.com/> .
@@ -8866,10 +8875,10 @@ isni:0000000399378996 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00603809951" ],
+            schema:value "00517196740" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00517196740" ] ;
+            schema:value "00603809951" ] ;
     schema:name "Salomé Leclerc" ;
     schema:sameAs <http://musicbrainz.org/artist/75a4ffc9-104c-489e-b515-bc667628c2f2> ;
     schema:url <https://salomeleclerc.com/> .
@@ -9173,13 +9182,20 @@ isni:0000000431930737 a schema:Person ;
     schema:hasOccupation wd:Q36180 ;
     schema:name "Paul-André Fortier" .
 
+isni:0000000432903650 a schema:Person ;
+    schema:birthDate "2000-01-01"^^xsd:date ;
+    schema:hasOccupation wd:Q33999,
+        wd:Q36180 ;
+    schema:name "Julie Le Breton" .
+
 isni:0000000434203439 a schema:Person ;
     schema:hasOccupation wd:Q33999 ;
     schema:name "Gabrielle Marion-Rivard" .
 
 isni:0000000434632831 a schema:Person ;
     schema:birthDate "1976-01-04"^^xsd:date ;
-    schema:hasOccupation wd:Q36834,
+    schema:hasOccupation wd:Q36180,
+        wd:Q36834,
         wd:Q713200 ;
     schema:name "Dave Malloy" ;
     schema:sameAs <http://musicbrainz.org/artist/74c407dd-d895-4f8a-9142-ecaaabf5751c> .
@@ -10422,6 +10438,9 @@ isni:0000000480309736 a schema:Person ;
     schema:birthDate "1984-07-24"^^xsd:date ;
     schema:name "Anne-Élisabeth Bossé" .
 
+isni:0000000480494097 a schema:Organization ;
+    schema:name "Maison des arts de Laval.. Salle Alfred-Pellan" .
+
 isni:0000000480510667 a schema:Organization ;
     schema:address [ a schema:PostalAddress ;
             schema:addressCountry "CA" ] ;
@@ -10664,6 +10683,13 @@ isni:0000000483280326 a schema:Person ;
 
 isni:0000000483294517 a schema:Person ;
     schema:name "Chantal Caron" .
+
+isni:0000000483298024 a schema:Person ;
+    schema:alternateName "Philippe Bouchard" ;
+    schema:hasOccupation wd:Q36180,
+        wd:Q36834,
+        wd:Q822146 ;
+    schema:name "Philippe Brach" .
 
 isni:0000000483306223 a schema:Person ;
     schema:alternateName "Lou‐Adriane Cassidy",
@@ -10939,10 +10965,10 @@ isni:0000000507935201 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "01073439949" ],
+            schema:value "01219264266" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "01219264266" ] ;
+            schema:value "01073439949" ] ;
     schema:name "Zaho de Sagazan" ;
     schema:sameAs <http://musicbrainz.org/artist/87685458-1aef-49b7-945b-03a892d9c482> ;
     schema:url <https://zahodesagazan.store/> .
