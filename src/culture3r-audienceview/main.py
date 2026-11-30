@@ -59,18 +59,6 @@ TZ = ZoneInfo("America/Toronto")
 PAGE_SIZE = 100
 MAX_PAGES = 50
 
-# Fields requested for each performance (TScontentBO SearchResults primitives).
-FIELDS = [
-    "id", "object_type", "name", "series_name", "short_description", "description", "meta_description",
-    "start_date", "end_date", "on_sale_date", "category", "type", "group", "keywords",
-    "image1", "image2", "app_image", "redirect",
-    "min_price", "max_price", "availability_status", "availability_num", "sales_status", "sales_type",
-    "organization_id", "organization_short_description",
-    "venue_id", "venue_name", "venue_short_description", "venue_type",
-    "street", "city", "state", "zip", "country", "latitude", "longitude",
-    "data1", "data2", "data3", "data4", "data5",
-]
-
 SCHEMA = Namespace("http://schema.org/")
 ARTSDATA = Namespace("http://kg.artsdata.ca/resource/")
 SITE = "https://www.culture3r.com"
@@ -241,7 +229,7 @@ def search_payload(method: str, page: Optional[int] = None) -> Dict[str, Any]:
     payload: Dict[str, Any] = {
         "actions": [{"method": method}],
         "get": ["SearchResultsInfo::total_records", "SearchResultsInfo::current_page",
-                "SearchResultsInfo::total_pages"] + [f"SearchResults::{f}" for f in FIELDS],
+                "SearchResultsInfo::total_pages", "SearchResults"],
         "objectName": "artsdataSearch",
     }
     if method == "search":

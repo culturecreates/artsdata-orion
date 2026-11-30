@@ -33,7 +33,8 @@ Artsdata, dispatch the workflow with "push-to-artsdata" off.
    kept in cookies.
 2. `POST content` with the `search` action, `SearchCriteria::object_type_filter`
    = `P` (performances), `SearchResultsInfo::page_size` = 100, and `get` set to
-   the `SearchResults::` fields in `FIELDS`.
+   `SearchResults`. Asking for single fields (`SearchResults::name`) returns
+   null: the collection has to be requested whole.
 3. `POST content` with `getPage` for pages 2 to `total_pages`. Then
    `objectRelease` and `session/logout`.
 
@@ -60,7 +61,7 @@ Rows whose start (or end) date has passed are skipped.
 | `on_sale_date` | Offer `schema:validFrom` |
 | (constant) | `schema:organizer` Culture Trois-Rivières (K16-40); `schema:eventAttendanceMode` Offline |
 
-Requested but not mapped yet: `organization_id`, `organization_short_description`,
+Not mapped yet: `organization_id`, `organization_short_description`,
 `group`, `redirect`, `meta_description`, `sales_type`, `venue_short_description`,
 `venue_type`, `data1`–`data5`.
 
