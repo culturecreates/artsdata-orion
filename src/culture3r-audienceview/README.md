@@ -40,34 +40,47 @@ Artsdata, dispatch the workflow with "push-to-artsdata" off.
 
 ## Mapping
 
-One `SearchResults` row is one performance and becomes one `schema:Event`.
-Rows whose start (or end) date has passed are skipped.
+Checked against the API response of 2026-11-30 (394 performances, 248 events).
 
-| AudienceView `SearchResults::` | JSON-LD |
+Every property comes as `{"standard", "input", "display"}`, and the
+`standard` value is used. Dates are one-item lists of local times
+(`["2026-12-03T20:00:00.000"]`).
+
+**Rows skipped:** past performances, museum admission slots (`group` "ENTREE AU
+MUSEE", 114 rows for Musée Boréalis), and test performances (name starting with
+"Test" or "Lorem ipsum").
+
+**One Event per performance.** The exception is exhibitions, which are sold as
+one performance per day with the visiting hours as `start_date` and `end_date`.
+These slots are grouped by title and venue into one Event that runs from the
+first upcoming slot to the last one, with the @id
+`https://billets.culture3r.com/Online/#exhibition-<title>-<venue>`.
+
+| AudienceView `SearchResults` | JSON-LD |
 |---|---|
-| `id` (performance GUID) | Event `@id` and `schema:url`: the seat map link, `https://billets.culture3r.com/Online/mapSelect.asp?doWork::WSmap::loadMap=Load&createBO::WSmap=1&BOparam::WSmap::loadMap::performance_ids=<id>` (the link culture3r.com uses). Also `schema:identifier`. |
-| `name` (or `series_name` if empty) | `schema:name` @fr |
-| `description` (or `short_description`) | `schema:description` @fr, with the HTML turned into plain text |
-| `start_date` | `schema:startDate`, an xsd:dateTime in America/Toronto |
-| `end_date` | `schema:endDate`, only when later than the start |
-| `image1` (or `image2`, `app_image`) | `schema:image`; relative paths are resolved against billets.culture3r.com/Online/ |
-| `category`, `type`, `keywords` | `schema:additionalType` Artsdata concept, from `EVENT_TYPES` |
-| `venue_id`, `venue_name` | `schema:location` → `schema:Place` `<Online/#venue-<venue_id>>` with `schema:name` @fr, linked with `schema:sameAs` to its Artsdata ID from `VENUES` (matched by name) |
-| `street`, `city`, `state`, `zip`, `country` | the Place's `schema:PostalAddress` (city, province and country default to Trois-Rivières, QC, CA) |
-| `latitude`, `longitude` | the Place's `schema:GeoCoordinates` |
-| `min_price`, `max_price` | `schema:offers`: an `Offer` with `price` when they are equal, otherwise an `AggregateOffer` with `lowPrice`/`highPrice`; `priceCurrency` CAD; `url` is the seat map link. A price of 0 adds `schema:isAccessibleForFree` true. |
-| `availability_num`, `availability_status`, `sales_status` | Offer `schema:availability`: SoldOut when no seats are left or the status says complet/sold out, otherwise InStock |
-| `availability_status`, `sales_status` | `schema:eventStatus`: Cancelled (annulé/cancel), Postponed (reporté/postpone), otherwise Scheduled |
-| `on_sale_date` | Offer `schema:validFrom` |
-| (constant) | `schema:organizer` Culture Trois-Rivières (K16-40); `schema:eventAttendanceMode` Offline |
+| `id` (performance GUID) | Event `@id` and `schema:url`: the seat map, `https://billets.culture3r.com/Online/mapSelect.asp?doWork::WSmap::loadMap=Load&createBO::WSmap=1&BOparam::WSmap::loadMap::performance_ids=<id>` (the link culture3r.com uses). Also `schema:identifier`. |
+| `short_description` | `schema:name` @fr. (`name` is an internal code such as `CEG_20261203`, so it isn't used.) |
+| `description` (HTML) | `schema:description` @fr, as plain text |
+| `start_date` | `schema:startDate`, America/Toronto |
+| `end_date` | `schema:endDate`, when later than the start |
+| `image1` (path such as `/content/Images/...`) | `schema:image` on https://billets.culture3r.com |
+| `category` | `schema:additionalType` from `EVENT_TYPES` (Humour → ComedyPerformance, Chanson → Chanson, Théâtre → TheatrePerformance, ...). "Inaugurale" is ignored. Grouped exhibitions also get ExhibitionEvent. |
+| `venue_short_description` | `schema:location` → `schema:Place` `Online/#venue-<name>`, `schema:sameAs` its Artsdata ID from `VENUES`. (`venue_name` and `venue_id` differ per seating plan, e.g. "Salle J.- Antonio-Thompson_réservé" and "... AdmGen".) |
+| `street`, `city`, `state` (QC or CA-QC), `zip`, `country` | the Place's `schema:PostalAddress` (region becomes QC) |
+| `series_name`, `organization_short_description`, `organization_id` | `schema:organizer`: for `series_name` "AS-Location" (rentals), the renter, `Organization` `Online/#organization-<organization_id>` named `organization_short_description`; otherwise Culture Trois-Rivières (K16-40) |
+| `min_price`, `max_price` | `schema:offers`: `Offer` with `price` when they are equal, otherwise `AggregateOffer` with `lowPrice`/`highPrice`; CAD; `url` is the seat map. A maximum price of 0 adds `schema:isAccessibleForFree` true. |
+| `availability_status` | Offer `schema:availability`: E, G → InStock; L → LimitedAvailability; S → SoldOut |
+| `on_sale_date` | Offer `schema:validFrom` (always empty so far) |
+| (constant) | `schema:eventStatus` EventScheduled (`sales_status` is always S, and there is no cancelled flag); `schema:eventAttendanceMode` Offline |
 
-Not mapped yet: `organization_id`, `organization_short_description`,
-`group`, `redirect`, `meta_description`, `sales_type`, `venue_short_description`,
-`venue_type`, `data1`–`data5`.
-
-Dates may come back as epoch milliseconds (as `month_filter` uses) or as date
-strings; both are handled. Property values may be wrapped as
-`{"standard": ..., "display": ...}`; the `standard` value is used.
+Not mapped: `organization_short_description` for presentations (AS-Diffusion);
+these are producers and agencies such as "Productions Phaneuf" or "Ko Scène inc.
+représenté par Agence Agora". Also `type` (always "Représentation régulière"),
+`keywords` (internal codes like `CEG_20261203`), `group`, `data1`–`data16`,
+`venue_type`, `sales_type`, `options` and `access`. There are no performers in
+the data: `short_description` is the artist for humour and chanson but the
+title for theatre.
 
 When the logs say `has no Artsdata ID in VENUES` or `has no entry in
-EVENT_TYPES`, add the venue or category to the table in `main.py`.
+EVENT_TYPES`, add the venue or category to the table in `main.py`. The
+Chapelle du Musée des Ursulines de Trois-Rivières isn't in Artsdata yet.

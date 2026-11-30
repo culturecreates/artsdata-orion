@@ -14,14 +14,14 @@ CULTURE3R_AUDIENCEVIEW_PASSWORD). The session is held by cookies, so one
 requests.Session does the whole run.
 
 The calendar search (object_type_filter P = performances) returns one
-SearchResults row per performance. This script maps each row to a schema:Event
-and writes expanded JSON-LD to OUTPUT_FILE, for the artsdata-pipeline-action
-to push. The full mapping is in README.md.
+SearchResults row per performance. Each row becomes a schema:Event, except
+that an exhibition's daily visiting slots become one Event. The output is
+expanded JSON-LD in OUTPUT_FILE, for the artsdata-pipeline-action to push.
+The full mapping is in README.md.
 
 Usage:
-    AUDIENCEVIEW_PASSWORD=... python src/culture3r-audienceview/main.py
-    python src/culture3r-audienceview/main.py --input raw.json   # convert a saved response
     AUDIENCEVIEW_PASSWORD=... python src/culture3r-audienceview/main.py --save-raw raw.json
+    python src/culture3r-audienceview/main.py --input raw.json   # convert a saved response
 """
 
 from __future__ import annotations
@@ -34,8 +34,9 @@ import os
 import re
 import sys
 import unicodedata
-from datetime import date, datetime, timezone
-from typing import Any, Dict, Iterable, List, Optional
+from datetime import date, datetime
+from itertools import groupby
+from typing import Any, Dict, List, Optional
 from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
@@ -70,22 +71,27 @@ ORGANIZER = {
     "url": f"{SITE}/",
 }
 
-# Venue name (normalized with key()) -> Artsdata place ID. Same places as
-# VENUES in src/culture3r/main.py; AudienceView venue IDs are GUIDs, so they
-# are matched by name. Unmatched venues are logged and go out without sameAs.
+# venue_short_description (normalized with key()) -> Artsdata place ID.
+# AudienceView has a venue_id per seating plan (venue_name "..._réservé",
+# "... AdmGen"), so places are matched on the short description instead.
+# Unmatched venues are logged and go out without sameAs.
 VENUES = {
+    "salle j.- antonio-thompson": "K2-187",
     "salle j.-antonio-thompson": "K2-187",
-    "salle j-antonio-thompson": "K2-187",
     "salle louis-philippe-poisson": "K5-454",
     "salle anais-allard-rousseau": "K2-196",
     "theatre du cegep de trois-rivieres": "K16-246",
-    "borealis": "K5-694",
+    "musee borealis": "K5-694",
     "centre d'exposition raymond-lasnier": "K5-453",
     "espace pauline-julien": "K5-456",
     "bibliotheque aline-piche": "K5-457",
+    "cathedrale de l'assomption de trois-rivieres": "K5-738",
+    "chapelle du seminaire saint-joseph": "K5-696",
+    # Not in Artsdata (2026-11-30): Chapelle du Musée des Ursulines de
+    # Trois-Rivières, Embarcations électriques.
 }
 
-# AudienceView category or type (normalized with key()) -> Artsdata event type concept.
+# category (normalized with key()) -> Artsdata event type concept.
 EVENT_TYPES = {
     "chanson": "Chanson",
     "humour": "ComedyPerformance",
@@ -93,17 +99,25 @@ EVENT_TYPES = {
     "danse": "DancePerformance",
     "cirque": "CircusPerformance",
     "musique": "MusicPerformance",
-    "variete": "VarietyPerformance",
     "varietes": "VarietyPerformance",
-    "cinema": "ScreeningEvent",
-    "projection": "ScreeningEvent",
     "projections": "ScreeningEvent",
     "conference": "Conference",
     "atelier": "WorkshopEvent",
-    "conte": "StorytellingPerformance",
+    "atelier de cinema d'animation": "WorkshopEvent",
+    "conte et atelier": "StorytellingPerformance",
     "exposition": "ExhibitionEvent",
-    "expositions": "ExhibitionEvent",
 }
+# Categories that are programme labels, not kinds of event.
+IGNORED_CATEGORIES = {"inaugurale"}
+
+# availability_status -> schema:availability. E and G mean seats are
+# available, L few left (availability_num 1-4), S none (availability_num 0).
+AVAILABILITY = {"E": SCHEMA.InStock, "G": SCHEMA.InStock, "L": SCHEMA.LimitedAvailability, "S": SCHEMA.SoldOut}
+
+# Rows that are not public events: museum admission time slots, and test
+# performances.
+SKIP_GROUPS = {"entree au musee"}
+SKIP_NAME = re.compile(r"^(test|lorem ipsum)", re.IGNORECASE)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
 
@@ -118,20 +132,27 @@ def key(value: str) -> str:
     return " ".join(value.casefold().replace("’", "'").split())
 
 
+def slug(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", key(value)).strip("-")
+
+
 def unwrap(value: Any) -> Any:
-    """AudienceView properties may come as {"standard": ..., "display": ...}; keep the raw value."""
+    """Properties come as {"standard": ..., "input": ..., "display": ...}; keep the
+    standard value. Dates are one-item lists."""
     if isinstance(value, dict):
         for k in ("standard", "value", "input", "display"):
             if k in value:
                 return unwrap(value[k])
+    if isinstance(value, list) and len(value) == 1:
+        return unwrap(value[0])
     return value
 
 
 def text(value: Any) -> str:
     value = unwrap(value)
-    if value is None:
+    if value is None or isinstance(value, list):
         return ""
-    return html.unescape(str(value)).replace("\xa0", " ").strip()
+    return html.unescape(str(value)).replace("\xa0", " ").replace("​", "").strip()
 
 
 def html_to_text(value: Any) -> str:
@@ -149,32 +170,24 @@ def html_to_text(value: Any) -> str:
 
 
 def parse_datetime(value: Any) -> Optional[datetime]:
-    """Dates come as epoch milliseconds (like month_filter) or as date strings."""
-    value = unwrap(value)
-    if value in (None, ""):
+    """Dates are local times like 2026-12-03T20:00:00.000."""
+    raw = text(value)
+    if not raw:
         return None
-    if isinstance(value, (int, float)) or re.fullmatch(r"-?\d{10,13}", str(value)):
-        number = float(value)
-        seconds = number / 1000 if abs(number) > 1e11 else number
-        return datetime.fromtimestamp(seconds, tz=timezone.utc).astimezone(TZ)
-    raw = str(value).strip().replace("Z", "+00:00")
-    for fmt in (None, "%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y/%m/%d %H:%M:%S", "%Y/%m/%d %H:%M",
-                "%m/%d/%Y %I:%M:%S %p", "%m/%d/%Y %H:%M:%S", "%Y-%m-%d"):
-        try:
-            parsed = datetime.fromisoformat(raw) if fmt is None else datetime.strptime(raw, fmt)
-        except ValueError:
-            continue
-        return parsed if parsed.tzinfo else parsed.replace(tzinfo=TZ)
-    logging.warning("Cannot parse date %r", value)
-    return None
+    try:
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        logging.warning("Cannot parse date %r", raw)
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=TZ)
 
 
 def date_literal(moment: datetime) -> Literal:
-    return Literal(moment.astimezone(TZ).isoformat(), datatype=XSD.dateTime)
+    return Literal(moment.astimezone(TZ).replace(microsecond=0).isoformat(), datatype=XSD.dateTime)
 
 
-def number(value: Any) -> Optional[str]:
-    raw = text(value).replace("$", "").replace(",", ".").strip()
+def price(value: Any) -> Optional[str]:
+    raw = text(value).replace("$", "").replace(",", ".")
     try:
         return f"{float(raw):.2f}" if raw else None
     except ValueError:
@@ -187,11 +200,9 @@ def ticket_url(performance_id: str) -> str:
             f"&BOparam::WSmap::loadMap::performance_ids={performance_id}")
 
 
-def image_url(value: Any) -> Optional[str]:
-    raw = text(value)
-    if not raw:
-        return None
-    return raw if raw.startswith("http") else urljoin(ONLINE, raw)
+def title(row: Dict[str, Any]) -> str:
+    """`name` is an internal code (CEG_20261203); the title is in short_description."""
+    return text(row.get("short_description")) or text(row.get("name"))
 
 
 ###############################################################################
@@ -226,6 +237,7 @@ def authenticate(session: requests.Session, password: str) -> None:
 
 
 def search_payload(method: str, page: Optional[int] = None) -> Dict[str, Any]:
+    # "SearchResults" must be requested whole: "SearchResults::name" returns null.
     payload: Dict[str, Any] = {
         "actions": [{"method": method}],
         "get": ["SearchResultsInfo::total_records", "SearchResultsInfo::current_page",
@@ -242,8 +254,9 @@ def search_payload(method: str, page: Optional[int] = None) -> Dict[str, Any]:
 def fetch_pages(session: requests.Session) -> List[Dict[str, Any]]:
     """All pages of the performance calendar, as raw API responses."""
     pages = [call(session, "content", search_payload("search"))]
-    total_pages = int(text(find(pages[0], "total_pages")) or 1)
-    logging.info("%s performances on %s pages", text(find(pages[0], "total_records")) or "?", total_pages)
+    info = pages[0].get("data", {})
+    total_pages = int(text(info.get("SearchResultsInfo::total_pages")) or 1)
+    logging.info("%s performances on %s pages", text(info.get("SearchResultsInfo::total_records")) or "?", total_pages)
     for page in range(2, min(total_pages, MAX_PAGES) + 1):
         pages.append(call(session, "content", search_payload("getPage", page)))
     try:
@@ -254,38 +267,13 @@ def fetch_pages(session: requests.Session) -> List[Dict[str, Any]]:
     return pages
 
 
-def find(data: Any, name: str) -> Any:
-    """First value of a key named `name` or `Something::name` anywhere in a response."""
-    if isinstance(data, dict):
-        for k, v in data.items():
-            if k == name or k.endswith(f"::{name}"):
-                return v
-        for v in data.values():
-            found = find(v, name)
-            if found is not None:
-                return found
-    elif isinstance(data, list):
-        for v in data:
-            found = find(v, name)
-            if found is not None:
-                return found
-    return None
-
-
 def rows_of(page: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """SearchResults rows of one response, with plain field names.
-
-    Rows are accepted as a list of objects or as an object keyed by row ID,
-    and field names with or without the "SearchResults::" prefix.
-    """
-    results = find(page, "SearchResults")
-    if isinstance(results, dict):
-        results = list(results.values()) if all(isinstance(v, dict) for v in results.values()) else [results]
-    rows = []
-    for row in results or []:
-        if isinstance(row, dict):
-            rows.append({k.split("::")[-1]: v for k, v in row.items()})
-    return rows
+    """SearchResults rows of one response. Rows are keyed "0", "1", ...; the
+    object also has a "state" key that is not a row."""
+    results = (page.get("data") or {}).get("SearchResults") or {}
+    if isinstance(results, list):
+        return [row for row in results if isinstance(row, dict)]
+    return [row for k, row in results.items() if k.isdigit() and isinstance(row, dict)]
 
 
 ###############################################################################
@@ -302,107 +290,69 @@ def add_organizer(g: Graph) -> URIRef:
     return iri
 
 
+def organizer_of(g: Graph, row: Dict[str, Any], culture3r: URIRef) -> URIRef:
+    """Rentals (series AS-Location) are organized by the renter; everything
+    else (AS-Diffusion, Arts visuels, Patrimoine) by Culture Trois-Rivières."""
+    renter = text(row.get("organization_short_description"))
+    if text(row.get("series_name")) != "AS-Location" or not renter:
+        return culture3r
+    iri = URIRef(f"{ONLINE}#organization-{text(row.get('organization_id')) or slug(renter)}")
+    g.add((iri, RDF.type, SCHEMA.Organization))
+    g.add((iri, SCHEMA.name, Literal(renter, lang="fr")))
+    return iri
+
+
 def add_venue(g: Graph, row: Dict[str, Any]) -> Optional[URIRef]:
-    name = text(row.get("venue_name"))
-    venue_id = text(row.get("venue_id"))
-    if not name and not venue_id:
+    name = text(row.get("venue_short_description")) or text(row.get("venue_name"))
+    if not name:
         return None
-    iri = URIRef(f"{ONLINE}#venue-{venue_id or key(name).replace(' ', '-')}")
+    iri = URIRef(f"{ONLINE}#venue-{slug(name)}")
     if (iri, RDF.type, SCHEMA.Place) in g:
         return iri
     g.add((iri, RDF.type, SCHEMA.Place))
-    if name:
-        g.add((iri, SCHEMA.name, Literal(name, lang="fr")))
+    g.add((iri, SCHEMA.name, Literal(name, lang="fr")))
     address = BNode()
     g.add((iri, SCHEMA.address, address))
     g.add((address, RDF.type, SCHEMA.PostalAddress))
-    for field, prop, default in (("street", SCHEMA.streetAddress, None), ("city", SCHEMA.addressLocality, "Trois-Rivières"),
-                                 ("state", SCHEMA.addressRegion, "QC"), ("zip", SCHEMA.postalCode, None),
-                                 ("country", SCHEMA.addressCountry, "CA")):
-        value = text(row.get(field)) or default
+    region = text(row.get("state")).removeprefix("CA-") or "QC"
+    for prop, value in ((SCHEMA.streetAddress, text(row.get("street"))),
+                        (SCHEMA.addressLocality, text(row.get("city")) or "Trois-Rivières"),
+                        (SCHEMA.addressRegion, region),
+                        (SCHEMA.postalCode, text(row.get("zip"))),
+                        (SCHEMA.addressCountry, text(row.get("country")) or "CA")):
         if value:
             g.add((address, prop, Literal(value)))
-    lat, lon = number(row.get("latitude")), number(row.get("longitude"))
-    if lat and lon and float(lat) != 0 and float(lon) != 0:
+    lat, lon = text(row.get("latitude")), text(row.get("longitude"))
+    if lat and lon:
         geo = BNode()
         g.add((iri, SCHEMA.geo, geo))
         g.add((geo, RDF.type, SCHEMA.GeoCoordinates))
-        g.add((geo, SCHEMA.latitude, Literal(text(row["latitude"]))))
-        g.add((geo, SCHEMA.longitude, Literal(text(row["longitude"]))))
+        g.add((geo, SCHEMA.latitude, Literal(lat)))
+        g.add((geo, SCHEMA.longitude, Literal(lon)))
     artsdata_id = VENUES.get(key(name))
     if artsdata_id:
         g.add((iri, SCHEMA.sameAs, ARTSDATA[artsdata_id]))
     else:
-        logging.warning("Venue %r (%s) has no Artsdata ID in VENUES", name, venue_id)
+        logging.warning("Venue %r has no Artsdata ID in VENUES", name)
     return iri
 
 
-def event_types(row: Dict[str, Any]) -> Iterable[str]:
-    for field in ("category", "type", "keywords"):
-        raw = unwrap(row.get(field))
-        values = raw if isinstance(raw, list) else re.split(r"[,;|]", text(raw))
-        for value in values:
-            label = key(text(value))
-            if not label:
-                continue
-            concept = EVENT_TYPES.get(label)
-            if concept:
-                yield concept
-            elif field == "category":
-                logging.warning("Category %r has no entry in EVENT_TYPES", text(value))
-
-
-def add_event(g: Graph, row: Dict[str, Any], organizer: URIRef) -> Optional[URIRef]:
-    performance_id = text(row.get("id"))
-    start = parse_datetime(row.get("start_date"))
-    name = text(row.get("name")) or text(row.get("series_name"))
-    if not performance_id or not start or not name:
-        logging.warning("Skipping row without id, start date or name: %s", {k: text(row.get(k)) for k in ("id", "name", "start_date")})
+def event_type(row: Dict[str, Any]) -> Optional[str]:
+    category = key(text(row.get("category")))
+    if not category or category in IGNORED_CATEGORIES:
         return None
+    if category not in EVENT_TYPES:
+        logging.warning("Category %r has no entry in EVENT_TYPES or IGNORED_CATEGORIES", text(row.get("category")))
+    return EVENT_TYPES.get(category)
 
+
+def add_offer(g: Graph, event: URIRef, row: Dict[str, Any]) -> None:
+    performance_id = text(row.get("id"))
     url = ticket_url(performance_id)
-    iri = URIRef(url)
-    g.add((iri, RDF.type, SCHEMA.Event))
-    g.add((iri, SCHEMA.identifier, Literal(performance_id)))
-    g.add((iri, SCHEMA.name, Literal(name, lang="fr")))
-    description = html_to_text(row.get("description")) or html_to_text(row.get("short_description"))
-    if description:
-        g.add((iri, SCHEMA.description, Literal(description, lang="fr")))
-    g.add((iri, SCHEMA.url, URIRef(url)))
-    g.add((iri, SCHEMA.startDate, date_literal(start)))
-    end = parse_datetime(row.get("end_date"))
-    if end and end > start:
-        g.add((iri, SCHEMA.endDate, date_literal(end)))
-    for field in ("image1", "image2", "app_image"):
-        image = image_url(row.get(field))
-        if image:
-            g.add((iri, SCHEMA.image, URIRef(image)))
-            break
-
-    g.add((iri, SCHEMA.organizer, organizer))
-    venue = add_venue(g, row)
-    if venue:
-        g.add((iri, SCHEMA.location, venue))
-    else:
-        logging.warning("No venue for %s", performance_id)
-
-    for concept in sorted(set(event_types(row))):
-        g.add((iri, SCHEMA.additionalType, ARTSDATA[concept]))
-
-    statuses = key(" ".join(text(row.get(f)) for f in ("availability_status", "sales_status")))
-    if "annul" in statuses or "cancel" in statuses:
-        g.add((iri, SCHEMA.eventStatus, SCHEMA.EventCancelled))
-    elif "report" in statuses or "postpon" in statuses:
-        g.add((iri, SCHEMA.eventStatus, SCHEMA.EventPostponed))
-    else:
-        g.add((iri, SCHEMA.eventStatus, SCHEMA.EventScheduled))
-    g.add((iri, SCHEMA.eventAttendanceMode, SCHEMA.OfflineEventAttendanceMode))
-
-    low, high = number(row.get("min_price")), number(row.get("max_price"))
-    low = low or high
-    high = high or low
-    offer = URIRef(f"{url}#offer")
-    g.add((iri, SCHEMA.offers, offer))
+    low, high = price(row.get("min_price")), price(row.get("max_price"))
+    low, high = low or high, high or low
+    offer = URIRef(f"{event}#offer")
+    g.add((event, SCHEMA.offers, offer))
     g.add((offer, SCHEMA.url, URIRef(url)))
     if low and high and low != high:
         g.add((offer, RDF.type, SCHEMA.AggregateOffer))
@@ -414,34 +364,97 @@ def add_event(g: Graph, row: Dict[str, Any], organizer: URIRef) -> Optional[URIR
             g.add((offer, SCHEMA.price, Literal(low, datatype=XSD.decimal)))
     if low:
         g.add((offer, SCHEMA.priceCurrency, Literal("CAD")))
-    if low is not None and float(high or 0) == 0:
-        g.add((iri, SCHEMA.isAccessibleForFree, Literal(True)))
-    available = text(row.get("availability_num"))
-    sold_out = (available.isdigit() and int(available) == 0) or "complet" in statuses or "sold" in statuses
-    g.add((offer, SCHEMA.availability, SCHEMA.SoldOut if sold_out else SCHEMA.InStock))
+        if float(high) == 0:
+            g.add((event, SCHEMA.isAccessibleForFree, Literal(True)))
+    availability = AVAILABILITY.get(text(row.get("availability_status")))
+    if availability:
+        g.add((offer, SCHEMA.availability, availability))
     on_sale = parse_datetime(row.get("on_sale_date"))
     if on_sale:
         g.add((offer, SCHEMA.validFrom, date_literal(on_sale)))
-    return iri
+
+
+def add_event(g: Graph, rows: List[Dict[str, Any]], iri: URIRef, culture3r: URIRef) -> None:
+    """One Event from one row, or from an exhibition's daily slots (rows sorted by start)."""
+    first, last = rows[0], rows[-1]
+    g.add((iri, RDF.type, SCHEMA.Event))
+    g.add((iri, SCHEMA.name, Literal(title(first), lang="fr")))
+    if len(rows) == 1:
+        g.add((iri, SCHEMA.identifier, Literal(text(first.get("id")))))
+    description = next((html_to_text(r.get("description")) for r in rows if text(r.get("description"))), "")
+    if description:
+        g.add((iri, SCHEMA.description, Literal(description, lang="fr")))
+    g.add((iri, SCHEMA.url, URIRef(ticket_url(text(first.get("id"))))))
+    start = parse_datetime(first.get("start_date"))
+    g.add((iri, SCHEMA.startDate, date_literal(start)))
+    end = parse_datetime(last.get("end_date")) or (parse_datetime(last.get("start_date")) if len(rows) > 1 else None)
+    if end and end > start:
+        g.add((iri, SCHEMA.endDate, date_literal(end)))
+    image = next((text(r.get("image1")) for r in rows if text(r.get("image1"))), "")
+    if image:
+        g.add((iri, SCHEMA.image, URIRef(urljoin(ONLINE, image))))
+
+    g.add((iri, SCHEMA.organizer, organizer_of(g, first, culture3r)))
+    venue = add_venue(g, first)
+    if venue:
+        g.add((iri, SCHEMA.location, venue))
+    else:
+        logging.warning("No venue for %s", iri)
+
+    types = {t for t in (event_type(r) for r in rows) if t}
+    if len(rows) > 1:
+        types.add("ExhibitionEvent")
+    for concept in sorted(types):
+        g.add((iri, SCHEMA.additionalType, ARTSDATA[concept]))
+
+    # sales_status is always S (on sale); the API has no cancelled flag.
+    g.add((iri, SCHEMA.eventStatus, SCHEMA.EventScheduled))
+    g.add((iri, SCHEMA.eventAttendanceMode, SCHEMA.OfflineEventAttendanceMode))
+    add_offer(g, iri, first)
+
+
+def keep(row: Dict[str, Any], today: date) -> bool:
+    if text(row.get("object_type")) != "P" or not text(row.get("id")) or not title(row):
+        return False
+    if key(text(row.get("group"))) in SKIP_GROUPS or SKIP_NAME.match(title(row)) or SKIP_NAME.match(text(row.get("name"))):
+        return False
+    start = parse_datetime(row.get("start_date"))
+    if not start:
+        return False
+    end = parse_datetime(row.get("end_date")) or start
+    return end.date() >= today
+
+
+def is_exhibition_slot(row: Dict[str, Any]) -> bool:
+    """Exhibitions are sold as one performance per day, with visiting hours as
+    start and end on the same day."""
+    start, end = parse_datetime(row.get("start_date")), parse_datetime(row.get("end_date"))
+    return bool(start and end and end.date() == start.date() and end > start)
 
 
 def convert(pages: List[Dict[str, Any]], today: Optional[date] = None) -> Graph:
     today = today or datetime.now(TZ).date()
     g = Graph()
     g.bind("schema", SCHEMA)
-    organizer = add_organizer(g)
-    rows = [row for page in pages for row in rows_of(page)]
+    culture3r = add_organizer(g)
+    all_rows = [row for page in pages for row in rows_of(page)]
+    rows = sorted((r for r in all_rows if keep(r, today)), key=lambda r: text(r.get("start_date")))
+
     events = 0
     for row in rows:
-        if text(row.get("object_type")) not in ("", "P"):
-            continue
-        start = parse_datetime(row.get("start_date"))
-        end = parse_datetime(row.get("end_date"))
-        if start and max(start, end or start).date() < today:
-            continue
-        if add_event(g, row, organizer):
+        if not is_exhibition_slot(row):
+            add_event(g, [row], URIRef(ticket_url(text(row["id"]))), culture3r)
             events += 1
-    logging.info("%s rows, %s events", len(rows), events)
+
+    def exhibition_key(row):
+        return slug(title(row)), slug(text(row.get("venue_short_description")))
+
+    slots = sorted((r for r in rows if is_exhibition_slot(r)), key=lambda r: (exhibition_key(r), text(r.get("start_date"))))
+    for (name, venue), group in groupby(slots, key=exhibition_key):
+        add_event(g, list(group), URIRef(f"{ONLINE}#exhibition-{name}-{venue}"), culture3r)
+        events += 1
+
+    logging.info("%s rows, %s kept, %s events", len(all_rows), len(rows), events)
     if not events:
         raise ValueError("No events produced; the API response may have changed (run with --save-raw to inspect it)")
     return g
