@@ -52,19 +52,21 @@ MUSEE", 114 rows for Musée Boréalis), and test performances (name starting wit
 
 **One Event per performance.** The exception is exhibitions, which are sold as
 one performance per day with the visiting hours as `start_date` and `end_date`.
-These slots are grouped by title and venue into one Event that runs from the
-first upcoming slot to the last one, with the @id
-`https://billets.culture3r.com/Online/#exhibition-<title>-<venue>`.
+These slots are grouped by `short_description` and venue into one Event, with
+the @id `https://billets.culture3r.com/Online/#exhibition-<title>-<venue>`. Its
+dates are the whole run, read from `data2` ("Du 19 septembre 2026 au 10 janvier
+2027"), as xsd:date. Without a parsable `data2`, it runs from the first
+upcoming slot to the last one.
 
 | AudienceView `SearchResults` | JSON-LD |
 |---|---|
 | `id` (performance GUID) | Event `@id` and `schema:url`: the seat map, `https://billets.culture3r.com/Online/mapSelect.asp?doWork::WSmap::loadMap=Load&createBO::WSmap=1&BOparam::WSmap::loadMap::performance_ids=<id>` (the link culture3r.com uses). Also `schema:identifier`. |
-| `short_description` | `schema:name` @fr. (`name` is an internal code such as `CEG_20261203`, so it isn't used.) |
+| `short_description` + the description's first `<h2>` | `schema:name` @fr, as "ARTIST – TITLE" ("SAM BRETON – GA-LÉ ALLER"), the way culture3r.com shows it (identical for 224 of 230 performances on 2026-11-30). Only `short_description` when there is no `<h2>`. (`name` is an internal code such as `CEG_20261203`, so it isn't used.) |
 | `description` (HTML) | `schema:description` @fr, as plain text |
 | `start_date` | `schema:startDate`, America/Toronto |
 | `end_date` | `schema:endDate`, when later than the start |
 | `image1` (path such as `/content/Images/...`) | `schema:image` on https://billets.culture3r.com |
-| `category` | `schema:additionalType` from `EVENT_TYPES` (Humour → ComedyPerformance, Chanson → Chanson, Théâtre → TheatrePerformance, ...). "Inaugurale" is ignored. Grouped exhibitions also get ExhibitionEvent. |
+| `category`, else `data9` | `schema:additionalType` from `EVENT_TYPES` (Humour → ComedyPerformance, Chanson → Chanson, Théâtre → TheatrePerformance, ...). When `category` is empty or "Inaugurale", from the type code in `data9` (`DATA9_TYPES`: 5 → ComedyPerformance, 7 → TheatrePerformance, 10 → ExhibitionEvent, ...). Grouped exhibitions also get ExhibitionEvent. |
 | `venue_short_description` | `schema:location` → `schema:Place` `Online/#venue-<name>`, `schema:sameAs` its Artsdata ID from `VENUES`. (`venue_name` and `venue_id` differ per seating plan, e.g. "Salle J.- Antonio-Thompson_réservé" and "... AdmGen".) |
 | `street`, `city`, `state` (QC or CA-QC), `zip`, `country` | the Place's `schema:PostalAddress` (region becomes QC) |
 | `series_name`, `organization_short_description`, `organization_id` | `schema:organizer`: for `series_name` "AS-Location" (rentals), the renter, `Organization` `Online/#organization-<organization_id>` named `organization_short_description`; otherwise Culture Trois-Rivières (K16-40) |
@@ -76,11 +78,13 @@ first upcoming slot to the last one, with the @id
 Not mapped: `organization_short_description` for presentations (AS-Diffusion);
 these are producers and agencies such as "Productions Phaneuf" or "Ko Scène inc.
 représenté par Agence Agora". Also `type` (always "Représentation régulière"),
-`keywords` (internal codes like `CEG_20261203`), `group`, `data1`–`data16`,
+`keywords` (internal codes like `CEG_20261203`), `group`, `data1`, `data3`–`data5`
+(title lines), `data6` (phone), `data7`, `data8`, `data10`–`data16` (codes),
 `venue_type`, `sales_type`, `options` and `access`. There are no performers in
 the data: `short_description` is the artist for humour and chanson but the
 title for theatre.
 
-When the logs say `has no Artsdata ID in VENUES` or `has no entry in
-EVENT_TYPES`, add the venue or category to the table in `main.py`. The
+When the logs say `has no Artsdata ID in VENUES`, `has no entry in
+EVENT_TYPES` or `has no entry in DATA9_TYPES`, add the venue, category or code
+to the table in `main.py`. The
 Chapelle du Musée des Ursulines de Trois-Rivières isn't in Artsdata yet.

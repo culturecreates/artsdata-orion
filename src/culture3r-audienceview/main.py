@@ -110,6 +110,29 @@ EVENT_TYPES = {
 # Categories that are programme labels, not kinds of event.
 IGNORED_CATEGORIES = {"inaugurale"}
 
+# data9 is a type code that is also set when category is empty or "Inaugurale".
+# Codes inferred on 2026-11-30 from the rows that have both (e.g. 5 is on all
+# 76 Humour rows). 6 is on both Chanson and Musique rows, so it maps to the
+# broader MusicPerformance. Used only when category gives no type.
+DATA9_TYPES = {
+    "2": "CircusPerformance",
+    "3": "Conference",
+    "4": "DancePerformance",
+    "5": "ComedyPerformance",
+    "6": "MusicPerformance",
+    "7": "TheatrePerformance",
+    "8": "VarietyPerformance",
+    "10": "ExhibitionEvent",
+    "14": "StorytellingPerformance",
+    "15": "WorkshopEvent",
+    "18": "ScreeningEvent",
+}
+
+FRENCH_MONTHS = {m: i for i, m in enumerate(
+    ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"], 1)}
+# data2 on exhibitions, e.g. "Du 19 septembre 2026 au 10 janvier 2027" or "Du 26 septembre au 13 décembre 2026".
+RUN = re.compile(r"du (\d{1,2})(?:er)? ?([a-z]+)? ?(\d{4})? au (\d{1,2})(?:er)? ([a-z]+) (\d{4})")
+
 # availability_status -> schema:availability. E and G mean seats are
 # available, L few left (availability_num 1-4), S none (availability_num 0).
 AVAILABILITY = {"E": SCHEMA.InStock, "G": SCHEMA.InStock, "L": SCHEMA.LimitedAvailability, "S": SCHEMA.SoldOut}
@@ -200,9 +223,38 @@ def ticket_url(performance_id: str) -> str:
             f"&BOparam::WSmap::loadMap::performance_ids={performance_id}")
 
 
+def heading(row: Dict[str, Any]) -> str:
+    """The description's first <h2>: the show title (or, for some theatre, the producer)."""
+    match = re.search(r"<h2[^>]*>(.*?)</h2>", text(row.get("description")), re.S | re.I)
+    return " ".join(html_to_text(match.group(1)).split()) if match else ""
+
+
 def title(row: Dict[str, Any]) -> str:
-    """`name` is an internal code (CEG_20261203); the title is in short_description."""
-    return text(row.get("short_description")) or text(row.get("name"))
+    """`name` is an internal code (CEG_20261203). The artist or show is in
+    short_description and the show title in the description's first <h2>; the
+    website shows them as "ARTIST – TITLE" (same for 226 of 228 performances
+    on 2026-11-30), so this does the same."""
+    main_title = text(row.get("short_description")) or text(row.get("name"))
+    subtitle = heading(row)
+    if subtitle and key(subtitle) != key(main_title):
+        return f"{main_title} – {subtitle}"
+    return main_title
+
+
+def exhibition_run(row: Dict[str, Any]) -> Optional[tuple]:
+    """(first day, last day) of an exhibition from data2, or None."""
+    match = RUN.search(key(text(row.get("data2"))))
+    if not match:
+        return None
+    d1, m1, y1, d2, m2, y2 = match.groups()
+    try:
+        end = date(int(y2), FRENCH_MONTHS[m2], int(d2))
+        start_month = FRENCH_MONTHS[m1] if m1 else end.month
+        start_year = int(y1) if y1 else (end.year if start_month <= end.month else end.year - 1)
+        start = date(start_year, start_month, int(d1))
+    except (KeyError, ValueError):
+        return None
+    return (start, end) if start <= end else None
 
 
 ###############################################################################
@@ -339,11 +391,14 @@ def add_venue(g: Graph, row: Dict[str, Any]) -> Optional[URIRef]:
 
 def event_type(row: Dict[str, Any]) -> Optional[str]:
     category = key(text(row.get("category")))
-    if not category or category in IGNORED_CATEGORIES:
-        return None
-    if category not in EVENT_TYPES:
+    if category and category not in IGNORED_CATEGORIES:
+        if category in EVENT_TYPES:
+            return EVENT_TYPES[category]
         logging.warning("Category %r has no entry in EVENT_TYPES or IGNORED_CATEGORIES", text(row.get("category")))
-    return EVENT_TYPES.get(category)
+    code = text(row.get("data9"))
+    if code and code not in DATA9_TYPES:
+        logging.warning("Type code data9=%r has no entry in DATA9_TYPES", code)
+    return DATA9_TYPES.get(code)
 
 
 def add_offer(g: Graph, event: URIRef, row: Dict[str, Any]) -> None:
@@ -386,10 +441,16 @@ def add_event(g: Graph, rows: List[Dict[str, Any]], iri: URIRef, culture3r: URIR
         g.add((iri, SCHEMA.description, Literal(description, lang="fr")))
     g.add((iri, SCHEMA.url, URIRef(ticket_url(text(first.get("id"))))))
     start = parse_datetime(first.get("start_date"))
-    g.add((iri, SCHEMA.startDate, date_literal(start)))
     end = parse_datetime(last.get("end_date")) or (parse_datetime(last.get("start_date")) if len(rows) > 1 else None)
-    if end and end > start:
-        g.add((iri, SCHEMA.endDate, date_literal(end)))
+    run = exhibition_run(first) if len(rows) > 1 or is_exhibition_slot(first) else None
+    if run:
+        # The whole run, as dates: the daily slots only cover the days left.
+        g.add((iri, SCHEMA.startDate, Literal(run[0].isoformat(), datatype=XSD.date)))
+        g.add((iri, SCHEMA.endDate, Literal(run[1].isoformat(), datatype=XSD.date)))
+    else:
+        g.add((iri, SCHEMA.startDate, date_literal(start)))
+        if end and end > start:
+            g.add((iri, SCHEMA.endDate, date_literal(end)))
     image = next((text(r.get("image1")) for r in rows if text(r.get("image1"))), "")
     if image:
         g.add((iri, SCHEMA.image, URIRef(urljoin(ONLINE, image))))
@@ -447,7 +508,7 @@ def convert(pages: List[Dict[str, Any]], today: Optional[date] = None) -> Graph:
             events += 1
 
     def exhibition_key(row):
-        return slug(title(row)), slug(text(row.get("venue_short_description")))
+        return slug(text(row.get("short_description"))), slug(text(row.get("venue_short_description")))
 
     slots = sorted((r for r in rows if is_exhibition_slot(r)), key=lambda r: (exhibition_key(r), text(r.get("start_date"))))
     for (name, venue), group in groupby(slots, key=exhibition_key):
