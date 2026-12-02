@@ -27,7 +27,7 @@
     ]
   },
   {
-    "@id": "https://markethall.org/genid/fb584e30c53e0f7f",
+    "@id": "https://markethall.org/genid/95d279ea8cbe307e",
     "@type": [
       "http://schema.org/Blog"
     ],
@@ -37,6 +37,15 @@
       }
     ],
     "http://schema.org/blogPost": [
+      {
+        "@id": "https://markethall.org/genid/5c0c94f8b5bb4ddd"
+      },
+      {
+        "@id": "https://markethall.org/genid/74d585536599fd74"
+      },
+      {
+        "@id": "https://markethall.org/genid/adfab3e2885dffa5"
+      },
       {
         "@id": "https://markethall.org/genid/1ce7e1ff0125cee4"
       },
@@ -113,9 +122,6 @@
         "@id": "https://markethall.org/genid/9266824945601a19"
       },
       {
-        "@id": "https://markethall.org/genid/0a657451bf2d98ce"
-      },
-      {
         "@id": "https://markethall.org/genid/1fd770b546221fc9"
       },
       {
@@ -146,9 +152,6 @@
         "@id": "https://markethall.org/genid/e12840f3e57bc635"
       },
       {
-        "@id": "https://markethall.org/genid/efe9e1033a728327"
-      },
-      {
         "@id": "https://markethall.org/genid/a09752bd5d51a016"
       },
       {
@@ -168,12 +171,6 @@
       },
       {
         "@id": "https://markethall.org/genid/6afe5d6f6329df9f"
-      },
-      {
-        "@id": "https://markethall.org/genid/f07f9327bb3a0742"
-      },
-      {
-        "@id": "https://markethall.org/genid/b4276caa4a600c8b"
       }
     ],
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
@@ -185,6 +182,60 @@
       {
         "@language": "en",
         "@value": "Events"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/5c0c94f8b5bb4ddd",
+    "@type": [
+      "http://schema.org/BlogPosting"
+    ],
+    "http://schema.org/datePublished": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2026-12-20"
+      }
+    ],
+    "http://schema.org/headline": [
+      {
+        "@language": "en",
+        "@value": "Christmas With The Hicks"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/74d585536599fd74",
+    "@type": [
+      "http://schema.org/BlogPosting"
+    ],
+    "http://schema.org/datePublished": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-02-07"
+      }
+    ],
+    "http://schema.org/headline": [
+      {
+        "@language": "en",
+        "@value": "Common Threads"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/adfab3e2885dffa5",
+    "@type": [
+      "http://schema.org/BlogPosting"
+    ],
+    "http://schema.org/datePublished": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-03-07"
+      }
+    ],
+    "http://schema.org/headline": [
+      {
+        "@language": "en",
+        "@value": "Canine Circus Presents: Northern Lights"
       }
     ]
   },
@@ -639,24 +690,6 @@
     ]
   },
   {
-    "@id": "https://markethall.org/genid/0a657451bf2d98ce",
-    "@type": [
-      "http://schema.org/BlogPosting"
-    ],
-    "http://schema.org/datePublished": [
-      {
-        "@type": "http://schema.org/Date",
-        "@value": "2026-11-29"
-      }
-    ],
-    "http://schema.org/headline": [
-      {
-        "@language": "en",
-        "@value": "The Night Belongs To Jill"
-      }
-    ]
-  },
-  {
     "@id": "https://markethall.org/genid/1fd770b546221fc9",
     "@type": [
       "http://schema.org/BlogPosting"
@@ -837,24 +870,6 @@
     ]
   },
   {
-    "@id": "https://markethall.org/genid/efe9e1033a728327",
-    "@type": [
-      "http://schema.org/BlogPosting"
-    ],
-    "http://schema.org/datePublished": [
-      {
-        "@type": "http://schema.org/Date",
-        "@value": "2026-11-29"
-      }
-    ],
-    "http://schema.org/headline": [
-      {
-        "@language": "en",
-        "@value": "Warren Millers Days Off"
-      }
-    ]
-  },
-  {
     "@id": "https://markethall.org/genid/a09752bd5d51a016",
     "@type": [
       "http://schema.org/BlogPosting"
@@ -981,38 +996,291 @@
     ]
   },
   {
-    "@id": "https://markethall.org/genid/f07f9327bb3a0742",
+    "@id": "https://markethall.org/genid/3239eb321eab3a98",
     "@type": [
-      "http://schema.org/BlogPosting"
+      "http://schema.org/Event"
     ],
-    "http://schema.org/datePublished": [
+    "http://schema.org/startDate": [
       {
         "@type": "http://schema.org/Date",
-        "@value": "2026-11-28"
+        "@value": "2026-12-20T19:00:00.000Z"
       }
     ],
-    "http://schema.org/headline": [
+    "http://schema.org/location": [
+      {
+        "@id": "https://markethall.org/genid/74241615b98743f8"
+      }
+    ],
+    "http://schema.org/image": [
+      {
+        "@id": "https://static.tixr.com/static/images/external/img/b2b75e87-baf6-473f-bbd1-ecfb71a0401f.jpg"
+      }
+    ],
+    "http://schema.org/performer": [
+      {
+        "@id": "https://markethall.org/genid/00723e00c387342b"
+      }
+    ],
+    "http://schema.org/offers": [
+      {
+        "@id": "https://markethall.org/genid/042c884761a3b562"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://markethall.org/events"
+      }
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://markethall.org/events"
+      }
+    ],
+    "http://schema.org/name": [
       {
         "@language": "en",
-        "@value": "The Innkeeper's Christmas"
+        "@value": "Christmas With The Hicks"
+      }
+    ],
+    "http://schema.org/eventStatus": [
+      {
+        "@id": "http://schema.org/EventScheduled"
+      }
+    ],
+    "http://schema.org/eventAttendanceMode": [
+      {
+        "@id": "http://schema.org/OfflineEventAttendanceMode"
       }
     ]
   },
   {
-    "@id": "https://markethall.org/genid/b4276caa4a600c8b",
+    "@id": "https://markethall.org/genid/74241615b98743f8",
     "@type": [
-      "http://schema.org/BlogPosting"
+      "http://schema.org/Place"
     ],
-    "http://schema.org/datePublished": [
-      {
-        "@type": "http://schema.org/Date",
-        "@value": "2026-11-26"
-      }
-    ],
-    "http://schema.org/headline": [
+    "http://schema.org/name": [
       {
         "@language": "en",
-        "@value": "Priyanka - The Small Town Girl Tour"
+        "@value": "Market Hall Performing Arts Centre"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/00723e00c387342b",
+    "@type": [
+      "http://schema.org/PerformingGroup"
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Kate Brioux"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/042c884761a3b562",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://www.tixr.com/groups/markethall/events/christmas-with-the-hicks-216766"
+      }
+    ],
+    "http://schema.org/price": [
+      {
+        "@language": "en",
+        "@value": "50.62"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "en",
+        "@value": "USD"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/ae78e86ff8d58aea",
+    "@type": [
+      "http://schema.org/Event"
+    ],
+    "http://schema.org/startDate": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-02-07T19:00:00.000Z"
+      }
+    ],
+    "http://schema.org/location": [
+      {
+        "@id": "https://markethall.org/genid/74241615b98743f8"
+      }
+    ],
+    "http://schema.org/image": [
+      {
+        "@id": "https://static.tixr.com/static/images/external/img/10191b69-b3ce-4f6a-b2d5-23a0df68b3be.jpg"
+      }
+    ],
+    "http://schema.org/performer": [
+      {
+        "@id": "https://markethall.org/genid/911f0a0f61ee142a"
+      }
+    ],
+    "http://schema.org/offers": [
+      {
+        "@id": "https://markethall.org/genid/a456ca542b04ddb9"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://markethall.org/events"
+      }
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://markethall.org/events"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Common Threads"
+      }
+    ],
+    "http://schema.org/eventStatus": [
+      {
+        "@id": "http://schema.org/EventScheduled"
+      }
+    ],
+    "http://schema.org/eventAttendanceMode": [
+      {
+        "@id": "http://schema.org/OfflineEventAttendanceMode"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/911f0a0f61ee142a",
+    "@type": [
+      "http://schema.org/PerformingGroup"
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Victoria Yeh"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/a456ca542b04ddb9",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://www.tixr.com/groups/markethall/events/common-threads-207277"
+      }
+    ],
+    "http://schema.org/price": [
+      {
+        "@language": "en",
+        "@value": "44.47"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "en",
+        "@value": "USD"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/ebf19806d7ab4d98",
+    "@type": [
+      "http://schema.org/Event"
+    ],
+    "http://schema.org/startDate": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-03-07T00:00:00.000Z"
+      }
+    ],
+    "http://schema.org/location": [
+      {
+        "@id": "https://markethall.org/genid/74241615b98743f8"
+      }
+    ],
+    "http://schema.org/image": [
+      {
+        "@id": "https://static.tixr.com/static/images/external/img/3fc98636-84c0-4015-9270-c014b9c36cf6.jpg"
+      }
+    ],
+    "http://schema.org/offers": [
+      {
+        "@id": "https://markethall.org/genid/bc30f1a93c65537f"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://markethall.org/events"
+      }
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://markethall.org/events"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Canine Circus Presents: Northern Lights"
+      }
+    ],
+    "http://schema.org/eventStatus": [
+      {
+        "@id": "http://schema.org/EventScheduled"
+      }
+    ],
+    "http://schema.org/eventAttendanceMode": [
+      {
+        "@id": "http://schema.org/OfflineEventAttendanceMode"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/bc30f1a93c65537f",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://www.tixr.com/groups/markethall/events/canine-circus-presents-northern-lights-215643"
+      }
+    ],
+    "http://schema.org/price": [
+      {
+        "@language": "en",
+        "@value": "45.49"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "en",
+        "@value": "USD"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
       }
     ]
   },
@@ -1071,18 +1339,6 @@
     "http://schema.org/eventAttendanceMode": [
       {
         "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ]
-  },
-  {
-    "@id": "https://markethall.org/genid/74241615b98743f8",
-    "@type": [
-      "http://schema.org/Place"
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Market Hall Performing Arts Centre"
       }
     ]
   },
@@ -2915,249 +3171,6 @@
       {
         "@language": "en",
         "@value": "45.49"
-      }
-    ],
-    "http://schema.org/priceCurrency": [
-      {
-        "@language": "en",
-        "@value": "USD"
-      }
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ]
-  },
-  {
-    "@id": "https://markethall.org/genid/98c3977d02ec7b35",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://schema.org/Date",
-        "@value": "2027-03-20T23:30:00.000Z"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://markethall.org/genid/74241615b98743f8"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://static.tixr.com/static/images/external/img/02beab47-ec13-4958-87a5-bad78f04fa85.jpg"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://markethall.org/genid/843454501e15e50a"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://markethall.org/events"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://markethall.org/events"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Pearl. A Janis Joplin Experience"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ]
-  },
-  {
-    "@id": "https://markethall.org/genid/843454501e15e50a",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.tixr.com/groups/markethall/events/pearl-a-janis-joplin-experience-212697"
-      }
-    ],
-    "http://schema.org/price": [
-      {
-        "@language": "en",
-        "@value": "60.87"
-      }
-    ],
-    "http://schema.org/priceCurrency": [
-      {
-        "@language": "en",
-        "@value": "USD"
-      }
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ]
-  },
-  {
-    "@id": "https://markethall.org/genid/02f15124171d0a5c",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://schema.org/Date",
-        "@value": "2027-01-24T19:00:00.000Z"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://markethall.org/genid/74241615b98743f8"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://static.tixr.com/static/images/external/img/278b3d67-4a24-4edf-a45f-22bbfb03a2bb.jpg"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://markethall.org/genid/cda11e524abe9646"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://markethall.org/events"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://markethall.org/events"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Monks"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ]
-  },
-  {
-    "@id": "https://markethall.org/genid/cda11e524abe9646",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.tixr.com/groups/markethall/events/monks-195586"
-      }
-    ],
-    "http://schema.org/price": [
-      {
-        "@language": "en",
-        "@value": "55.74"
-      }
-    ],
-    "http://schema.org/priceCurrency": [
-      {
-        "@language": "en",
-        "@value": "USD"
-      }
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ]
-  },
-  {
-    "@id": "https://markethall.org/genid/a94e142afc0569a2",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://schema.org/Date",
-        "@value": "2027-01-23T00:00:00.000Z"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://markethall.org/genid/74241615b98743f8"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://static.tixr.com/static/images/external/img/69cc5650-0cff-4d0b-8d67-8985045ac231.jpg"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://markethall.org/genid/f888dcc81425e29b"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://markethall.org/events"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://markethall.org/events"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Monks"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ]
-  },
-  {
-    "@id": "https://markethall.org/genid/f888dcc81425e29b",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.tixr.com/groups/markethall/events/monks-195583"
-      }
-    ],
-    "http://schema.org/price": [
-      {
-        "@language": "en",
-        "@value": "55.74"
       }
     ],
     "http://schema.org/priceCurrency": [
