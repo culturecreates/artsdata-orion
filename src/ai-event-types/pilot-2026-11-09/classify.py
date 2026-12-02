@@ -123,6 +123,23 @@ D = [
 ]
 assert len(D) == 100 and len({d[0] for d in D}) == 100
 
+# schema:performer in Artsdata core (queried 2026-12-02); only 14 of the 100 events have one.
+# Not used for the classifications above; shown in the review sheet to help reviewers.
+# Chan Centre and Place des Arts are presenters listed as performers (data issue).
+PERFORMERS = {
+ "K43-9720":("Pi Theatre","K2-7092"),
+ "K43-9760":("Burnstick","K2-5090"),"K43-9761":("Burnstick","K2-5090"),"K43-9762":("Burnstick","K2-5090"),
+ "K23-11160":("Chan Centre for the Performing Arts","K10-346"),
+ "K43-7728":("Green Thumb Theatre","K2-5408"),"K43-7729":("Green Thumb Theatre","K2-5408"),
+ "K43-7730":("Green Thumb Theatre","K2-5408"),"K43-7731":("Green Thumb Theatre","K2-5408"),
+ "K43-13300":("Ray Legere","K2-7423"),
+ "K43-9765":("The Fugitives","K5-1323"),
+ "K23-11948":("Société de la Place des Arts de Montréal","K16-94"),
+ "K43-12389":("Jay Scøtt","K5-1267"),
+ "K43-7865":("Doc Walker","K10-48"),
+}
+assert set(PERFORMERS) <= {d[0] for d in D}
+
 def esc(s): return s.replace("\\","\\\\").replace('"','\\"')
 
 ttl = [f"""# AI-suggested event types — pilot run {RUN}
@@ -156,9 +173,10 @@ open("ai-event-types-pilot.ttl","w").write("\n".join(ttl)+"\n")
 rows = sorted(D, key=lambda d: (d[3] is not None, d[4]))  # no-suggestion first, then lowest confidence
 with open("ai-event-types-review.csv","w",newline="") as f:
     w = csv.writer(f)
-    w.writerow(["artsdata_id","url","event_name","venue","suggested_type","suggested_uri","confidence","rationale","decision (accept/reject/fix)","corrected_type","reviewer"])
+    w.writerow(["artsdata_id","url","event_name","venue","performer","performer_uri","suggested_type","suggested_uri","confidence","rationale","decision (accept/reject/fix)","corrected_type","reviewer"])
     for i,n,v,c,conf,why in rows:
-        w.writerow([i,f"http://kg.artsdata.ca/resource/{i}",n,v,LABELS[c],f"http://kg.artsdata.ca/resource/{c}" if c else "",f"{conf:.2f}" if c else "",why,"","",""])
+        pn,pid = PERFORMERS.get(i,("",""))
+        w.writerow([i,f"http://kg.artsdata.ca/resource/{i}",n,v,pn,f"http://kg.artsdata.ca/resource/{pid}" if pid else "",LABELS[c],f"http://kg.artsdata.ca/resource/{c}" if c else "",f"{conf:.2f}" if c else "",why,"","",""])
 
 cnt = collections.Counter(LABELS[d[3]] for d in D)
 bands = collections.Counter(("none" if not d[3] else ">=0.85" if d[4]>=.85 else "0.70-0.84" if d[4]>=.70 else "<0.70") for d in D)
