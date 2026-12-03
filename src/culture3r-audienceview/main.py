@@ -53,6 +53,8 @@ from urllib3.util.retry import Retry
 
 API_ROOT = "https://api.billets.culture3r.com/app/WebAPI/v2"
 ONLINE = "https://billets.culture3r.com/Online/"
+# Base of the URIs of the entities made here: events are ID_BASE + performance ID.
+ID_BASE = "https://billets.culture3r.com/id/"
 API_USER = os.environ.get("AUDIENCEVIEW_USERNAME", "dici.ca")
 OUTPUT_FILE = "output/culture3r-audienceview-events.jsonld"
 USER_AGENT = "ArtsdataOrionBot/1.0 (https://artsdata.ca/; info@culturecreates.com)"
@@ -141,6 +143,29 @@ AVAILABILITY = {"E": SCHEMA.InStock, "G": SCHEMA.InStock, "L": SCHEMA.LimitedAva
 # performances.
 SKIP_GROUPS = {"entree au musee"}
 SKIP_NAME = re.compile(r"^(test|lorem ipsum)", re.IGNORECASE)
+
+# TEMPORARY, until the Footlight graph culture-creates/footlight/culture3r-com
+# is removed. Footlight already minted many of these performances, but most of
+# its titles differ slightly ("BEN ET JARROD COUCOU!" vs "BEN ET JARROD –
+# COUCOU!"), so Artsdata doesn't link our events to those IDs, and auto-minting
+# would hold them back as potential duplicates. link_existing_events() looks up
+# the Artsdata event at the same venue and start time and adds schema:sameAs to
+# it. To remove: delete this block, link_existing_events() and its call in main().
+SPARQL_ENDPOINT = "https://query.artsdata.ca/query"
+EXISTING_EVENTS_QUERY = """
+SELECT ?k ?start ?place (SAMPLE(?n) AS ?name) WHERE {
+  VALUES ?place { %s }
+  GRAPH <http://kg.artsdata.ca/core> {
+    ?k a <http://schema.org/Event> ;
+       <http://schema.org/location> ?place ;
+       <http://schema.org/startDate> ?start .
+    OPTIONAL { ?k <http://schema.org/name> ?n }
+  }
+  FILTER(STRSTARTS(STR(?k), "http://kg.artsdata.ca/resource/K"))
+  FILTER(DATATYPE(?start) = <http://www.w3.org/2001/XMLSchema#dateTime> && ?start >= NOW())
+}
+GROUP BY ?k ?start ?place
+"""
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
 
@@ -348,7 +373,7 @@ def organizer_of(g: Graph, row: Dict[str, Any], culture3r: URIRef) -> URIRef:
     renter = text(row.get("organization_short_description"))
     if text(row.get("series_name")) != "AS-Location" or not renter:
         return culture3r
-    iri = URIRef(f"{ONLINE}#organization-{text(row.get('organization_id')) or slug(renter)}")
+    iri = URIRef(f"{ID_BASE}{text(row.get('organization_id')) or 'organization-' + slug(renter)}")
     g.add((iri, RDF.type, SCHEMA.Organization))
     g.add((iri, SCHEMA.name, Literal(renter, lang="fr")))
     return iri
@@ -358,7 +383,7 @@ def add_venue(g: Graph, row: Dict[str, Any]) -> Optional[URIRef]:
     name = text(row.get("venue_short_description")) or text(row.get("venue_name"))
     if not name:
         return None
-    iri = URIRef(f"{ONLINE}#venue-{slug(name)}")
+    iri = URIRef(f"{ID_BASE}venue-{slug(name)}")
     if (iri, RDF.type, SCHEMA.Place) in g:
         return iri
     g.add((iri, RDF.type, SCHEMA.Place))
@@ -504,7 +529,7 @@ def convert(pages: List[Dict[str, Any]], today: Optional[date] = None) -> Graph:
     events = 0
     for row in rows:
         if not is_exhibition_slot(row):
-            add_event(g, [row], URIRef(ticket_url(text(row["id"]))), culture3r)
+            add_event(g, [row], URIRef(f"{ID_BASE}{text(row['id'])}"), culture3r)
             events += 1
 
     def exhibition_key(row):
@@ -512,13 +537,59 @@ def convert(pages: List[Dict[str, Any]], today: Optional[date] = None) -> Graph:
 
     slots = sorted((r for r in rows if is_exhibition_slot(r)), key=lambda r: (exhibition_key(r), text(r.get("start_date"))))
     for (name, venue), group in groupby(slots, key=exhibition_key):
-        add_event(g, list(group), URIRef(f"{ONLINE}#exhibition-{name}-{venue}"), culture3r)
+        add_event(g, list(group), URIRef(f"{ID_BASE}exhibition-{name}-{venue}"), culture3r)
         events += 1
 
     logging.info("%s rows, %s kept, %s events", len(all_rows), len(rows), events)
     if not events:
         raise ValueError("No events produced; the API response may have changed (run with --save-raw to inspect it)")
     return g
+
+
+def words(value: str) -> set:
+    return {w for w in re.split(r"[^a-z0-9]+", key(value)) if len(w) > 2}
+
+
+def link_existing_events(g: Graph) -> None:
+    """TEMPORARY (see EXISTING_EVENTS_QUERY): add schema:sameAs from each event
+    to the Artsdata event at the same venue and start time. When several
+    Artsdata events share the venue and time, the one whose name shares words
+    with ours is used; if that is still ambiguous, the event is left unlinked."""
+    places = sorted(set(VENUES.values()))
+    query = EXISTING_EVENTS_QUERY % " ".join(f"<{ARTSDATA[p]}>" for p in places)
+    try:
+        response = requests.get(SPARQL_ENDPOINT, params={"query": query}, timeout=120,
+                                headers={"Accept": "application/sparql-results+json", "User-Agent": USER_AGENT})
+        response.raise_for_status()
+        bindings = response.json()["results"]["bindings"]
+    except (requests.RequestException, ValueError, KeyError) as error:
+        logging.warning("Could not look up existing Artsdata events, so none are linked: %s", error)
+        return
+
+    existing: Dict[tuple, List[tuple]] = {}
+    for b in bindings:
+        moment = datetime.fromisoformat(b["start"]["value"]).astimezone(TZ).replace(second=0, microsecond=0)
+        existing.setdefault((b["place"]["value"], moment), []).append((b["k"]["value"], b.get("name", {}).get("value", "")))
+
+    linked = ambiguous = 0
+    for event in set(g.subjects(RDF.type, SCHEMA.Event)):
+        start = g.value(event, SCHEMA.startDate)
+        place = g.value(g.value(event, SCHEMA.location), SCHEMA.sameAs)
+        if start is None or start.datatype != XSD.dateTime or place is None:
+            continue  # exhibitions (dates only) and venues without an Artsdata ID
+        moment = datetime.fromisoformat(str(start)).astimezone(TZ).replace(second=0, microsecond=0)
+        candidates = existing.get((str(place), moment), [])
+        if len(candidates) > 1:
+            ours = words(str(g.value(event, SCHEMA.name)))
+            candidates = [c for c in candidates if words(c[1]) & ours]
+        if len(candidates) == 1:
+            g.add((event, SCHEMA.sameAs, URIRef(candidates[0][0])))
+            linked += 1
+        elif candidates:
+            ambiguous += 1
+            logging.warning("Not linked, several Artsdata events at the same venue and time: %s %s",
+                            event, [c[0] for c in candidates])
+    logging.info("Linked %s events to existing Artsdata events (%s ambiguous)", linked, ambiguous)
 
 
 ###############################################################################
@@ -532,6 +603,7 @@ def main() -> int:
     parser.add_argument("--output", default=OUTPUT_FILE)
     parser.add_argument("--save-raw", help="Also save the API responses to this file")
     parser.add_argument("--today", help="Override today's date (YYYY-MM-DD), for tests")
+    parser.add_argument("--no-link", action="store_true", help="Don't link events to existing Artsdata events")
     args = parser.parse_args()
 
     if args.input:
@@ -550,6 +622,8 @@ def main() -> int:
             logging.info("Saved %s API responses to %s", len(pages), args.save_raw)
 
     graph = convert(pages, date.fromisoformat(args.today) if args.today else None)
+    if not args.no_link:
+        link_existing_events(graph)
     graph.serialize(destination=args.output, format="json-ld", auto_compact=False, indent=2)
     logging.info("Wrote %s triples to %s", len(graph), args.output)
     return 0

@@ -53,23 +53,23 @@ MUSEE", 114 rows for Musée Boréalis), and test performances (name starting wit
 **One Event per performance.** The exception is exhibitions, which are sold as
 one performance per day with the visiting hours as `start_date` and `end_date`.
 These slots are grouped by `short_description` and venue into one Event, with
-the @id `https://billets.culture3r.com/Online/#exhibition-<title>-<venue>`. Its
+the @id `https://billets.culture3r.com/id/exhibition-<title>-<venue>`. Its
 dates are the whole run, read from `data2` ("Du 19 septembre 2026 au 10 janvier
 2027"), as xsd:date. Without a parsable `data2`, it runs from the first
 upcoming slot to the last one.
 
 | AudienceView `SearchResults` | JSON-LD |
 |---|---|
-| `id` (performance GUID) | Event `@id` and `schema:url`: the seat map, `https://billets.culture3r.com/Online/mapSelect.asp?doWork::WSmap::loadMap=Load&createBO::WSmap=1&BOparam::WSmap::loadMap::performance_ids=<id>` (the link culture3r.com uses). Also `schema:identifier`. |
+| `id` (performance GUID) | Event `@id` `https://billets.culture3r.com/id/<id>`, and `schema:identifier`. `schema:url` is the seat map, `https://billets.culture3r.com/Online/mapSelect.asp?doWork::WSmap::loadMap=Load&createBO::WSmap=1&BOparam::WSmap::loadMap::performance_ids=<id>` (the link culture3r.com uses). |
 | `short_description` + the description's first `<h2>` | `schema:name` @fr, as "ARTIST – TITLE" ("SAM BRETON – GA-LÉ ALLER"), the way culture3r.com shows it (identical for 224 of 230 performances on 2026-11-30). Only `short_description` when there is no `<h2>`. (`name` is an internal code such as `CEG_20261203`, so it isn't used.) |
 | `description` (HTML) | `schema:description` @fr, as plain text |
 | `start_date` | `schema:startDate`, America/Toronto |
 | `end_date` | `schema:endDate`, when later than the start |
 | `image1` (path such as `/content/Images/...`) | `schema:image` on https://billets.culture3r.com |
 | `category`, else `data9` | `schema:additionalType` from `EVENT_TYPES` (Humour → ComedyPerformance, Chanson → Chanson, Théâtre → TheatrePerformance, ...). When `category` is empty or "Inaugurale", from the type code in `data9` (`DATA9_TYPES`: 5 → ComedyPerformance, 7 → TheatrePerformance, 10 → ExhibitionEvent, ...). Grouped exhibitions also get ExhibitionEvent. |
-| `venue_short_description` | `schema:location` → `schema:Place` `Online/#venue-<name>`, `schema:sameAs` its Artsdata ID from `VENUES`. (`venue_name` and `venue_id` differ per seating plan, e.g. "Salle J.- Antonio-Thompson_réservé" and "... AdmGen".) |
+| `venue_short_description` | `schema:location` → `schema:Place` `https://billets.culture3r.com/id/venue-<name>`, `schema:sameAs` its Artsdata ID from `VENUES`. (`venue_name` and `venue_id` differ per seating plan, e.g. "Salle J.- Antonio-Thompson_réservé" and "... AdmGen".) |
 | `street`, `city`, `state` (QC or CA-QC), `zip`, `country` | the Place's `schema:PostalAddress` (region becomes QC) |
-| `series_name`, `organization_short_description`, `organization_id` | `schema:organizer`: for `series_name` "AS-Location" (rentals), the renter, `Organization` `Online/#organization-<organization_id>` named `organization_short_description`; otherwise Culture Trois-Rivières (K16-40) |
+| `series_name`, `organization_short_description`, `organization_id` | `schema:organizer`: for `series_name` "AS-Location" (rentals), the renter, `Organization` `https://billets.culture3r.com/id/<organization_id>` named `organization_short_description`; otherwise Culture Trois-Rivières (K16-40) |
 | `min_price`, `max_price` | `schema:offers`: `Offer` with `price` when they are equal, otherwise `AggregateOffer` with `lowPrice`/`highPrice`; CAD; `url` is the seat map. A maximum price of 0 adds `schema:isAccessibleForFree` true. |
 | `availability_status` | Offer `schema:availability`: E, G → InStock; L → LimitedAvailability; S → SoldOut |
 | `on_sale_date` | Offer `schema:validFrom` (always empty so far) |
@@ -83,6 +83,25 @@ représenté par Agence Agora". Also `type` (always "Représentation régulière
 `venue_type`, `sales_type`, `options` and `access`. There are no performers in
 the data: `short_description` is the artist for humour and chanson but the
 title for theatre.
+
+## Linking to existing Artsdata events (temporary)
+
+Many of these performances already have Artsdata IDs, mostly minted from the
+Footlight graph `http://kg.artsdata.ca/culture-creates/footlight/culture3r-com`.
+Their titles differ slightly ("BEN ET JARROD COUCOU!" vs "BEN ET JARROD –
+COUCOU!"), so Artsdata doesn't link our events to them, and auto-minting would
+hold them back as potential duplicates. So after converting, the script queries
+Artsdata's core graph for events at the same venue (its Artsdata ID) and start
+time, and adds `schema:sameAs` to the match. When several Artsdata events share
+the venue and time, the one whose name shares words with ours is used.
+Otherwise the event is left unlinked and logged. Exhibitions (dates only) and
+venues without an Artsdata ID are not linked. `--no-link` turns this off.
+
+On 2026-12-03 this linked 165 of 246 events (138 to IDs minted from Footlight).
+2 were left unlinked because Artsdata has two IDs for the same performance.
+
+Remove it (`link_existing_events()` and the block above
+`EXISTING_EVENTS_QUERY` in `main.py`) once the Footlight graph is gone.
 
 When the logs say `has no Artsdata ID in VENUES`, `has no entry in
 EVENT_TYPES` or `has no entry in DATA9_TYPES`, add the venue, category or code
