@@ -54,8 +54,9 @@ the two repos (e.g. casadelpopolo-com was deleted here and runs there).
   without re-running the workflow.
 - `artsdata-source-log`: create or update a source log (an issue in
   `artsdata-stewards/source-logs`) and link it to its graphs.
+- `artsdata-merge-entities`: merge two Artsdata IDs for the same entity.
 
-Use the matching skill instead of working from memory. The last three call
+Use the matching skill instead of working from memory. The last four call
 nebula's own code (`~/repos/culturecreates/nebula`) rather than copying its
 SPARQL or API calls.
 
