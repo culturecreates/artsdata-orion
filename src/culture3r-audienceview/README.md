@@ -70,8 +70,8 @@ upcoming slot to the last one.
 | `venue_short_description` | `schema:location` → `schema:Place` `https://billets.culture3r.com/id/venue-<name>`, `schema:sameAs` its Artsdata ID from `VENUES`. (`venue_name` and `venue_id` differ per seating plan, e.g. "Salle J.- Antonio-Thompson_réservé" and "... AdmGen".) |
 | `street`, `city`, `state` (QC or CA-QC), `zip`, `country` | the Place's `schema:PostalAddress` (region becomes QC) |
 | `series_name`, `organization_short_description`, `organization_id` | `schema:organizer`: for `series_name` "AS-Location" (rentals), the renter, `Organization` `https://billets.culture3r.com/id/<organization_id>` named `organization_short_description`; otherwise Culture Trois-Rivières (K16-40) |
-| `min_price`, `max_price` | `schema:offers`: `Offer` with `price` when they are equal, otherwise `AggregateOffer` with `lowPrice`/`highPrice`; CAD; `url` is the seat map. A maximum price of 0 adds `schema:isAccessibleForFree` true. |
-| `availability_status` | Offer `schema:availability`: E, G → InStock; L → LimitedAvailability; S → SoldOut |
+| `min_price`, `max_price` | `schema:offers`: `Offer` with `price` when they are equal, otherwise `AggregateOffer` with `lowPrice`/`highPrice`; CAD; `url` is the seat map. A maximum price of 0 adds `schema:isAccessibleForFree` true, except when sales aren't open (see below). |
+| `availability_status` | Offer `schema:availability`: E, G → InStock; L → LimitedAvailability; S → SoldOut. U (sales not open: `availability_num` -1, prices 0.00) → no availability and no price (`NO_SALES`) |
 | `on_sale_date` | Offer `schema:validFrom` (always empty so far) |
 | (constant) | `schema:eventStatus` EventScheduled (`sales_status` is always S, and there is no cancelled flag); `schema:eventAttendanceMode` Offline |
 
@@ -105,4 +105,42 @@ Remove it (`link_existing_events()` and the block above
 
 When the logs say `has no Artsdata ID in VENUES`, `has no entry in
 EVENT_TYPES` or `has no entry in DATA9_TYPES`, add the venue, category or code
-to the table in `main.py`.
+to the table in `main.py`. The automatic repair below usually does this for
+you.
+
+## Automatic repair
+
+With `--drift-report drift.json`, the script writes a report of problems that
+need a code change, and only creates the file when there are some. Each
+problem is listed once, with an example:
+
+- `unmapped_venues`: a `venue_short_description` isn't in `VENUES` (with its
+  address).
+- `unmapped_categories`: a category is in neither `EVENT_TYPES` nor
+  `IGNORED_CATEGORIES`.
+- `unmapped_type_codes`: a `data9` code isn't in `DATA9_TYPES` (checked only
+  when the category gives no type).
+- `unmapped_availability`: an `availability_status` is in neither
+  `AVAILABILITY` nor `NO_SALES`.
+- `unparsed_exhibition_runs`: an exhibition's `data2` doesn't match `RUN`.
+- `unparsed_dates`: a date isn't in the expected form.
+- `events_without_venue`: a performance has no venue.
+- `error`: the conversion failed, e.g. the API response changed shape. The run
+  still fails. Network errors and a refused login (expired password) are not
+  reported, because a code change doesn't fix them.
+
+The fetch workflow uploads `drift.json` and the API responses
+(`audienceview-raw.json`) as the `culture3r-audienceview-drift` artifact. The
+data is still pushed to Artsdata, except after an `error`. The artifact starts
+`.github/workflows/culture3r-audienceview-heal.yml`, which runs Claude
+(`anthropics/claude-code-action`) to update this folder, check the fix against
+the saved responses, and write a summary. The workflow then opens a PR from a
+`culture3r-audienceview-heal/<run id>` branch. Claude never gets the API
+password, can't commit, push or edit workflows, and the heal workflow skips
+while a heal PR is still open. **Check the Artsdata IDs in the PR before
+merging.**
+
+To test, dispatch "Heal Culture Trois-Rivières AudienceView Converter" with the
+ID of a fetch run that uploaded `culture3r-audienceview-drift`. The same design
+is used by `src/culture3r` (`culture3r-heal.yml`); the `artsdata-drift-heal`
+skill explains how to add it to another workflow.

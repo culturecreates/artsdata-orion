@@ -22,6 +22,7 @@ The full mapping is in README.md.
 Usage:
     AUDIENCEVIEW_PASSWORD=... python src/culture3r-audienceview/main.py --save-raw raw.json
     python src/culture3r-audienceview/main.py --input raw.json   # convert a saved response
+    ... --drift-report drift.json   # also list problems that need a code change
 """
 
 from __future__ import annotations
@@ -138,6 +139,9 @@ RUN = re.compile(r"du (\d{1,2})(?:er)? ?([a-z]+)? ?(\d{4})? au (\d{1,2})(?:er)? 
 # availability_status -> schema:availability. E and G mean seats are
 # available, L few left (availability_num 1-4), S none (availability_num 0).
 AVAILABILITY = {"E": SCHEMA.InStock, "G": SCHEMA.InStock, "L": SCHEMA.LimitedAvailability, "S": SCHEMA.SoldOut}
+# U: sales not open (availability_num -1, prices 0.00 as placeholders; seen
+# 2026-12-04). The offer then gets no price, no availability and no free flag.
+NO_SALES = {"U"}
 
 # Rows that are not public events: museum admission time slots, and test
 # performances.
@@ -168,6 +172,31 @@ GROUP BY ?k ?start ?place
 """
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
+
+# Problems that need a code change (a VENUES, EVENT_TYPES, DATA9_TYPES or
+# AVAILABILITY entry, or a fix for a changed API response), written to
+# --drift-report for the culture3r-audienceview-heal workflow. Keys are only
+# present when there is a problem. See "Automatic repair" in README.md.
+DRIFT: Dict[str, Any] = {}
+DRIFT_SEEN: Dict[str, set] = {}
+
+
+def report_drift(kind: str, item: Any, unique: Any = None) -> bool:
+    """Add item to DRIFT[kind] unless an item with the same `unique` value
+    (default: the item itself) is there. True when it was added, so each
+    problem is logged once."""
+    unique = json.dumps(item, sort_keys=True) if unique is None else unique
+    seen = DRIFT_SEEN.setdefault(kind, set())
+    if unique in seen:
+        return False
+    seen.add(unique)
+    DRIFT.setdefault(kind, []).append(item)
+    return True
+
+
+class AuthenticationError(RuntimeError):
+    """The API refused the login (e.g. expired password): fixed by a person, not by code."""
+
 
 ###############################################################################
 # Helpers
@@ -225,7 +254,8 @@ def parse_datetime(value: Any) -> Optional[datetime]:
     try:
         parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
     except ValueError:
-        logging.warning("Cannot parse date %r", raw)
+        if report_drift("unparsed_dates", raw):
+            logging.warning("Cannot parse date %r", raw)
         return None
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=TZ)
 
@@ -309,7 +339,10 @@ def call(session: requests.Session, path: str, payload: Dict[str, Any]) -> Dict[
 
 
 def authenticate(session: requests.Session, password: str) -> None:
-    call(session, "session/authenticateUser", {"userid": API_USER, "password": password})
+    try:
+        call(session, "session/authenticateUser", {"userid": API_USER, "password": password})
+    except RuntimeError as error:
+        raise AuthenticationError(str(error)) from error
     logging.info("Authenticated as %s", API_USER)
 
 
@@ -410,7 +443,9 @@ def add_venue(g: Graph, row: Dict[str, Any]) -> Optional[URIRef]:
     if artsdata_id:
         g.add((iri, SCHEMA.sameAs, ARTSDATA[artsdata_id]))
     else:
-        logging.warning("Venue %r has no Artsdata ID in VENUES", name)
+        if report_drift("unmapped_venues", {"name": name, "street": text(row.get("street")), "city": text(row.get("city")),
+                                            "zip": text(row.get("zip")), "example_performance": text(row.get("id"))}, key(name)):
+            logging.warning("Venue %r has no Artsdata ID in VENUES", name)
     return iri
 
 
@@ -419,17 +454,21 @@ def event_type(row: Dict[str, Any]) -> Optional[str]:
     if category and category not in IGNORED_CATEGORIES:
         if category in EVENT_TYPES:
             return EVENT_TYPES[category]
-        logging.warning("Category %r has no entry in EVENT_TYPES or IGNORED_CATEGORIES", text(row.get("category")))
+        if report_drift("unmapped_categories", {"category": text(row.get("category")), "example_title": title(row)}, category):
+            logging.warning("Category %r has no entry in EVENT_TYPES or IGNORED_CATEGORIES", text(row.get("category")))
     code = text(row.get("data9"))
     if code and code not in DATA9_TYPES:
-        logging.warning("Type code data9=%r has no entry in DATA9_TYPES", code)
+        if report_drift("unmapped_type_codes", {"data9": code, "category": text(row.get("category")),
+                                                "example_title": title(row)}, code):
+            logging.warning("Type code data9=%r has no entry in DATA9_TYPES", code)
     return DATA9_TYPES.get(code)
 
 
 def add_offer(g: Graph, event: URIRef, row: Dict[str, Any]) -> None:
     performance_id = text(row.get("id"))
     url = ticket_url(performance_id)
-    low, high = price(row.get("min_price")), price(row.get("max_price"))
+    status = text(row.get("availability_status"))
+    low, high = (None, None) if status in NO_SALES else (price(row.get("min_price")), price(row.get("max_price")))
     low, high = low or high, high or low
     offer = URIRef(f"{event}#offer")
     g.add((event, SCHEMA.offers, offer))
@@ -446,9 +485,13 @@ def add_offer(g: Graph, event: URIRef, row: Dict[str, Any]) -> None:
         g.add((offer, SCHEMA.priceCurrency, Literal("CAD")))
         if float(high) == 0:
             g.add((event, SCHEMA.isAccessibleForFree, Literal(True)))
-    availability = AVAILABILITY.get(text(row.get("availability_status")))
+    availability = AVAILABILITY.get(status)
     if availability:
         g.add((offer, SCHEMA.availability, availability))
+    elif status and status not in NO_SALES:
+        if report_drift("unmapped_availability", {"availability_status": status, "availability_num": text(row.get("availability_num")),
+                                                  "example_title": title(row)}, status):
+            logging.warning("availability_status %r has no entry in AVAILABILITY or NO_SALES", status)
     on_sale = parse_datetime(row.get("on_sale_date"))
     if on_sale:
         g.add((offer, SCHEMA.validFrom, date_literal(on_sale)))
@@ -468,6 +511,10 @@ def add_event(g: Graph, rows: List[Dict[str, Any]], iri: URIRef, culture3r: URIR
     start = parse_datetime(first.get("start_date"))
     end = parse_datetime(last.get("end_date")) or (parse_datetime(last.get("start_date")) if len(rows) > 1 else None)
     run = exhibition_run(first) if len(rows) > 1 or is_exhibition_slot(first) else None
+    if not run and (len(rows) > 1 or is_exhibition_slot(first)) and text(first.get("data2")):
+        # Falls back to the first and last slot, but the run text has a new form.
+        if report_drift("unparsed_exhibition_runs", {"data2": text(first.get("data2")), "title": title(first)}):
+            logging.warning("Cannot parse the exhibition run %r", text(first.get("data2")))
     if run:
         # The whole run, as dates: the daily slots only cover the days left.
         g.add((iri, SCHEMA.startDate, Literal(run[0].isoformat(), datatype=XSD.date)))
@@ -486,6 +533,7 @@ def add_event(g: Graph, rows: List[Dict[str, Any]], iri: URIRef, culture3r: URIR
         g.add((iri, SCHEMA.location, venue))
     else:
         logging.warning("No venue for %s", iri)
+        report_drift("events_without_venue", str(iri))
 
     types = {t for t in (event_type(r) for r in rows) if t}
     if len(rows) > 1:
@@ -604,24 +652,36 @@ def main() -> int:
     parser.add_argument("--save-raw", help="Also save the API responses to this file")
     parser.add_argument("--today", help="Override today's date (YYYY-MM-DD), for tests")
     parser.add_argument("--no-link", action="store_true", help="Don't link events to existing Artsdata events")
+    parser.add_argument("--drift-report", help="Write problems that need a code change to this JSON file "
+                                               "(only created when there are any)")
     args = parser.parse_args()
 
-    if args.input:
-        with open(args.input, encoding="utf-8") as f:
-            pages = json.load(f)
-    else:
-        password = os.environ.get("AUDIENCEVIEW_PASSWORD")
-        if not password:
-            parser.error("Set AUDIENCEVIEW_PASSWORD (or use --input)")
-        with new_session() as session:
-            authenticate(session, password)
-            pages = fetch_pages(session)
-        if args.save_raw:
-            with open(args.save_raw, "w", encoding="utf-8") as f:
-                json.dump(pages, f, ensure_ascii=False, indent=2)
-            logging.info("Saved %s API responses to %s", len(pages), args.save_raw)
+    if not args.input and not os.environ.get("AUDIENCEVIEW_PASSWORD"):
+        parser.error("Set AUDIENCEVIEW_PASSWORD (or use --input)")
+    try:
+        if args.input:
+            with open(args.input, encoding="utf-8") as f:
+                pages = json.load(f)
+        else:
+            with new_session() as session:
+                authenticate(session, os.environ["AUDIENCEVIEW_PASSWORD"])
+                pages = fetch_pages(session)
+            if args.save_raw:
+                with open(args.save_raw, "w", encoding="utf-8") as f:
+                    json.dump(pages, f, ensure_ascii=False, indent=2)
+                logging.info("Saved %s API responses to %s", len(pages), args.save_raw)
 
-    graph = convert(pages, date.fromisoformat(args.today) if args.today else None)
+        graph = convert(pages, date.fromisoformat(args.today) if args.today else None)
+    except (requests.ConnectionError, requests.Timeout, AuthenticationError):
+        raise  # the API is down, or the password expired: not something a code change fixes
+    except Exception as error:
+        DRIFT["error"] = f"{type(error).__name__}: {error}"
+        raise
+    finally:
+        if args.drift_report and DRIFT:
+            with open(args.drift_report, "w", encoding="utf-8") as f:
+                json.dump(DRIFT, f, ensure_ascii=False, indent=2)
+            logging.warning("Wrote drift report to %s: %s", args.drift_report, ", ".join(DRIFT))
     if not args.no_link:
         link_existing_events(graph)
     graph.serialize(destination=args.output, format="json-ld", auto_compact=False, indent=2)

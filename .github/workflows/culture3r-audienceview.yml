@@ -47,7 +47,22 @@ jobs:
       - name: Fetch and convert
         env:
           AUDIENCEVIEW_PASSWORD: ${{ secrets.CULTURE3R_AUDIENCEVIEW_PASSWORD }}
-        run: python ./src/culture3r-audienceview/main.py --save-raw audienceview-raw.json
+        run: python ./src/culture3r-audienceview/main.py --save-raw audienceview-raw.json --drift-report drift.json
+
+      # drift.json only exists when the API response needs a code change (an
+      # unmapped venue, category, type code or availability code, a changed
+      # response). Its upload starts culture3r-audienceview-heal.yml, which has
+      # Claude open a PR with the fix. An expired password is not drift.
+      - name: Upload drift report
+        if: always() && hashFiles('drift.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: culture3r-audienceview-drift
+          path: |
+            drift.json
+            audienceview-raw.json
+          if-no-files-found: ignore
+          retention-days: 14
 
       # The raw API response, to check the mapping against what AudienceView sends.
       - name: Upload API response

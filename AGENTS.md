@@ -49,6 +49,9 @@ the two repos (e.g. casadelpopolo-com was deleted here and runs there).
 
 - `artsdata-pipeline`: add, test, run or debug a website workflow (selectors,
   sitemaps, `html-extract-config`, failed runs).
+- `artsdata-drift-heal`: add drift detection and automatic repair (a heal
+  workflow that has Claude open a fix PR) to a workflow that runs its own
+  converter in `src/`.
 - `artsdata-automint`: turn auto-minting on or off for a graph.
 - `artsdata-reload-graph`: reload a graph from its existing Databus artifact
   without re-running the workflow.
