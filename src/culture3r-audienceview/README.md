@@ -105,5 +105,4 @@ Remove it (`link_existing_events()` and the block above
 
 When the logs say `has no Artsdata ID in VENUES`, `has no entry in
 EVENT_TYPES` or `has no entry in DATA9_TYPES`, add the venue, category or code
-to the table in `main.py`. The
-Chapelle du Musée des Ursulines de Trois-Rivières isn't in Artsdata yet.
+to the table in `main.py`.

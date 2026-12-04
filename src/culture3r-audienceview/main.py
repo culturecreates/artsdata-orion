@@ -89,8 +89,8 @@ VENUES = {
     "bibliotheque aline-piche": "K5-457",
     "cathedrale de l'assomption de trois-rivieres": "K5-738",
     "chapelle du seminaire saint-joseph": "K5-696",
-    # Not in Artsdata (2026-11-30): Chapelle du Musée des Ursulines de
-    # Trois-Rivières, Embarcations électriques.
+    "chapelle du musee des ursulines de trois-rivieres": "K4-1390",
+    "embarcations electriques": "K5-1090",
 }
 
 # category (normalized with key()) -> Artsdata event type concept.
