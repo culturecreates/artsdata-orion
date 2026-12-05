@@ -4,8 +4,10 @@
    schema:sameAs to a Wikidata item.
 2. Get those items' English and French Wikipedia sitelinks from the Wikidata
    API (wbgetentities), 50 items per request.
-3. Write output/wikipedia-articles.ttl: each Wikidata item is schema:sameAs its
-   Artsdata ID(s) and schema:subjectOf its articles; each article is a
+3. Write output/wikipedia-articles.ttl: each Wikidata item has the Artsdata
+   entity's type (schema:Person, schema:Organization or schema:Place, so
+   Nebula can reconcile it), is schema:sameAs its Artsdata ID(s) and
+   schema:subjectOf its articles; each article is a
    schema:Article about the Artsdata ID(s), with its language, wiki and license.
 
 Only article URLs are published, never article text, so every value comes from
@@ -25,7 +27,7 @@ import re
 import sys
 import time
 from collections import defaultdict
-from typing import Dict, Iterable, List, Optional, Set
+from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 import requests
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -57,7 +59,7 @@ WIKIS = {
 WIKIPEDIA_LICENSE = URIRef("https://creativecommons.org/licenses/by-sa/4.0/")
 
 SPARQL_QUERY = """
-SELECT DISTINCT ?entity ?wikidata
+SELECT DISTINCT ?entity ?type ?wikidata
 WHERE {
     VALUES ?type { <http://schema.org/Person> <http://schema.org/Organization> <http://schema.org/Place> }
     ?entity a ?type ;
@@ -103,8 +105,8 @@ def get_with_retries(session: requests.Session, url: str, params: dict, timeout:
     raise RuntimeError("unreachable")
 
 
-def fetch_wikidata_links(session: requests.Session) -> Dict[str, Set[str]]:
-    """Return {QID: {Artsdata URI, ...}} for every Artsdata entity linked to Wikidata."""
+def fetch_wikidata_links(session: requests.Session) -> Tuple[Dict[str, Set[str]], Dict[str, Set[str]]]:
+    """Return ({QID: {Artsdata URI}}, {QID: {type URI}}) for every Artsdata entity linked to Wikidata."""
     logging.info("Fetching Wikidata links from Artsdata...")
     response = get_with_retries(
         session,
@@ -159,20 +161,26 @@ def normalise_qid(uri: str) -> Optional[str]:
     return match.group(1) if match else None
 
 
-def group_links(bindings: Iterable[dict]) -> Dict[str, Set[str]]:
-    """Group SPARQL bindings into {QID: {Artsdata URI, ...}}."""
+def group_links(bindings: Iterable[dict]) -> Tuple[Dict[str, Set[str]], Dict[str, Set[str]]]:
+    """Group SPARQL bindings into {QID: {Artsdata URI}} and {QID: {type URI}}."""
     links: Dict[str, Set[str]] = defaultdict(set)
+    types: Dict[str, Set[str]] = defaultdict(set)
     for row in bindings:
         entity = row.get("entity", {}).get("value", "")
         wikidata = row.get("wikidata", {}).get("value", "")
         qid = normalise_qid(wikidata)
         if qid and ARTSDATA_RE.match(entity):
             links[qid].add(entity)
+            if row.get("type", {}).get("value"):
+                types[qid].add(row["type"]["value"])
         elif wikidata:
             logging.warning("Ignoring malformed link %s -> %s", entity, wikidata)
     logging.info("Found %d Wikidata items linked from %d Artsdata entities",
                  len(links), len({e for es in links.values() for e in es}))
-    return dict(links)
+    multi = sorted(q for q, t in types.items() if len(t) > 1)
+    if multi:
+        logging.warning("%d Wikidata items get more than one type (e.g. %s)", len(multi), ", ".join(multi[:5]))
+    return dict(links), dict(types)
 
 
 def parse_entities(data: dict, requested: List[str]) -> Dict[str, Dict[str, str]]:
@@ -206,7 +214,8 @@ def parse_entities(data: dict, requested: List[str]) -> Dict[str, Dict[str, str]
 # Graph
 ###############################################################################
 
-def build_graph(links: Dict[str, Set[str]], sitelinks: Dict[str, Dict[str, str]]) -> Graph:
+def build_graph(links: Dict[str, Set[str]], types: Dict[str, Set[str]],
+                sitelinks: Dict[str, Dict[str, str]]) -> Graph:
     graph = Graph()
     graph.bind("schema", SCHEMA, override=True, replace=True)
     graph.bind("adr", Namespace("http://kg.artsdata.ca/resource/"))
@@ -218,6 +227,8 @@ def build_graph(links: Dict[str, Set[str]], sitelinks: Dict[str, Dict[str, str]]
             continue
         item = URIRef(WD + qid)
         entities = [URIRef(e) for e in sorted(links[qid])]
+        for type_uri in sorted(types.get(qid, ())):
+            graph.add((item, RDF.type, URIRef(type_uri)))
         for entity in entities:
             graph.add((item, SCHEMA.sameAs, entity))
         for site, url in sorted(articles.items()):
@@ -248,7 +259,7 @@ def main() -> int:
     session.headers.update({"User-Agent": USER_AGENT, "Accept": "application/json"})
 
     try:
-        links = fetch_wikidata_links(session)
+        links, types = fetch_wikidata_links(session)
     except requests.exceptions.RequestException as exc:
         logging.error("Could not query Artsdata: %s", exc)
         return 1
@@ -262,7 +273,7 @@ def main() -> int:
         logging.error("Could not read Wikidata, keeping the previous output: %s", exc)
         return 1
 
-    graph = build_graph(links, sitelinks)
+    graph = build_graph(links, types, sitelinks)
     counts = {lang: sum(1 for a in sitelinks.values() if site in a) for site, (lang, _) in WIKIS.items()}
     logging.info("Articles: %s; items with no article: %d",
                  ", ".join(f"{lang} {n}" for lang, n in counts.items()),

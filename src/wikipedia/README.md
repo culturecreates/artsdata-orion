@@ -24,7 +24,8 @@ error and the previous output stays, so a failed run never removes data.
 ## Output
 
 ```turtle
-wd:Q4640425 schema:sameAs adr:K10-234 ;
+wd:Q4640425 a schema:Organization ;
+    schema:sameAs adr:K10-234 ;
     schema:subjectOf <https://en.wikipedia.org/wiki/54-40_(band)> .
 
 <https://en.wikipedia.org/wiki/54-40_(band)> a schema:Article ;
@@ -34,8 +35,10 @@ wd:Q4640425 schema:sameAs adr:K10-234 ;
     schema:license <https://creativecommons.org/licenses/by-sa/4.0/> .
 ```
 
-- The Wikidata item is reconciled in Nebula; its `sameAs` to the Artsdata ID
-  makes the match certain. A Q-ID linked from two Artsdata IDs gets both, which
+- The Wikidata item is reconciled in Nebula. It has the Artsdata entity's type
+  (`schema:Person`, `schema:Organization` or `schema:Place`), and its `sameAs`
+  to the Artsdata ID makes the match certain. An item linked from entities of
+  different types gets every type (the run log lists them). A Q-ID linked from two Artsdata IDs gets both, which
   shows the duplicate.
 - Only URLs are published, never article text, so the data is CC0 (Wikidata
   sitelinks). `schema:license` is the license of the article itself.
