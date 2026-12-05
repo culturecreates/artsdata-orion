@@ -49,6 +49,7 @@ USER_AGENT = "ArtsdataBot/1.0 (https://artsdata.ca/; support@culturecreates.com)
 BATCH_SIZE = 50          # wbgetentities accepts up to 50 ids per request
 REQUEST_DELAY = 1.0      # seconds between Wikidata requests
 HTTP_RETRIES = 5
+MAXLAG_RETRIES = 20     # waits add up to about 25 minutes per batch at most
 
 # Wikis to publish: sitelink key -> (language, wiki home page)
 WIKIS = {
@@ -137,15 +138,17 @@ def fetch_sitelinks(session: requests.Session, qids: List[str]) -> Dict[str, Dic
             "format": "json",
             "maxlag": 5,
         }
-        data = get_with_retries(session, WIKIDATA_API, params, timeout=60).json()
+        # maxlag: when Wikidata's servers are lagged it refuses the request;
+        # wait (longer each time) and retry the batch, as the API etiquette asks.
+        for attempt in range(1, MAXLAG_RETRIES + 1):
+            data = get_with_retries(session, WIKIDATA_API, params, timeout=60).json()
+            if data.get("error", {}).get("code") != "maxlag" or attempt == MAXLAG_RETRIES:
+                break
+            wait = min(10 * attempt, 120)
+            logging.warning("Wikidata is lagged (%ss), waiting %ds", data["error"].get("lag"), wait)
+            time.sleep(wait)
         if "error" in data:
-            # maxlag: the servers are busy; wait and retry this batch once.
-            if data["error"].get("code") == "maxlag":
-                logging.warning("Wikidata is lagged, waiting 30s")
-                time.sleep(30)
-                data = get_with_retries(session, WIKIDATA_API, params, timeout=60).json()
-            if "error" in data:
-                raise requests.exceptions.RequestException(f"Wikidata API error: {data['error']}")
+            raise requests.exceptions.RequestException(f"Wikidata API error: {data['error']}")
         sitelinks.update(parse_entities(data, batch))
         time.sleep(REQUEST_DELAY)
     return sitelinks
