@@ -10,14 +10,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '43 6 * * 0' # weekly
-  # Temporary: run on this branch until the workflow is merged to main
-  # (workflow_dispatch only works for workflows on the default branch).
-  push:
-    branches:
-      - 503-wikipedia-article-links
-    paths:
-      - 'src/wikipedia/**'
-      - '.github/workflows/wikipedia-org.yml'
 
 jobs:
 
