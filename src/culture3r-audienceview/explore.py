@@ -14,7 +14,10 @@ gets the upcoming performances and summarizes every field. Round 2 (run
 48165196222): OrderBy ...::type DESC and a Clause on the start date work, the
 query with all the fields at once was refused (HTTP 403), related tables
 (keywords, marketing data) are not fields of ts_performance, and articles are
-only template features with empty data fields. The Postman
+only template features with empty data fields. Round 3 (run 48165463542):
+performance_url, external_reference_code and additional_info are empty on all
+1000 upcoming performances. Round 4: the organizations
+(performance_organization_id, ts_organization). The Postman
 collection lists the fields but not the query syntax, so the ordering and
 filter variants are guesses. Only event and article entities are queried.
 
@@ -37,9 +40,23 @@ LOG_CHARS = 1500
 RESULTS: List[Dict[str, Any]] = []
 
 
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+
+
+def redact(node: Any) -> Any:
+    """Email addresses replaced, as the run log and artifact are public."""
+    if isinstance(node, str):
+        return EMAIL.sub("[email]", node)
+    if isinstance(node, dict):
+        return {k: redact(v) for k, v in node.items()}
+    if isinstance(node, list):
+        return [redact(v) for v in node]
+    return node
+
+
 def probe(session, name: str, path: str, payload: Dict[str, Any]) -> Any:
     try:
-        data = av.call(session, path, payload)
+        data = redact(av.call(session, path, payload))
         ok = True
     except Exception as error:  # noqa: BLE001 - every failure is a finding here
         data, ok = str(error), False
@@ -63,13 +80,20 @@ PERFORMANCE_FIELDS = [
     "performance_display_addon_full_screen", "performance_caps_customer_group", "performance_contract_id",
     "performance_chart_id", "performance_ticket_template_id", "performance_delivery_method_gateway",
 ]
+ORGANIZATION_FIELDS = ["organization_id", "organization_name", "organization_short_description",
+                       "organization_description", "organization_category", "organization_department",
+                       "organization_location", "organization_additional_info", "organization_access",
+                       "organization_state", "organization_logo1"] + [
+                       f"organization_e_address{i}" for i in range(1, 5)] + [
+                       f"organization_data{i}" for i in range(1, 9)]
 HANDLES: List[str] = []
 
 
 def query(session, name: str, obj: str, members: List[str], max_rows: int = 5, extra: Dict[str, str] = None):
     """One TSsearchBO query on a fresh handle. Only event and article
-    entities are queried here, never customers, orders or users."""
-    assert obj in ("ts_performance", "ts_article")
+    and organization entities are queried here, never customers, orders or
+    users."""
+    assert obj in ("ts_performance", "ts_article", "ts_organization")
     handle = f"explore{len(HANDLES)}"
     HANDLES.append(handle)
     set_ = {"Search::object": obj, "Query::max_rows": str(max_rows),
@@ -114,33 +138,31 @@ def main() -> int:
     with av.new_session() as session:
         av.authenticate(session, os.environ["AUDIENCEVIEW_PASSWORD"])
         try:
-            # Upcoming performances: a clause on the start date (round 2).
-            # Results come in pages of Search::page_size (default 50).
+            # Round 4: who are the organizations of performance_organization_id?
             upcoming_clause = {"Query::Clause::0::name": "performance_start_date", "Query::Clause::0::oper": ">=",
                                "Query::Clause::0::value": today, "Search::page_size": "1000"}
-            merged: Dict[str, Dict[str, str]] = {}
-
-            def merge(data: Any) -> None:
-                for r in rows(data):
-                    merged.setdefault(r["performance_id"], {}).update(r)
-
-            # All the fields at once were refused with HTTP 403 (round 2),
-            # so read them a few at a time, and one by one when refused.
-            fields = PERFORMANCE_FIELDS[1:]
-            for i in range(0, len(fields), 6):
-                chunk = fields[i:i + 6]
-                data = query(session, f"fields {chunk[0]}..", "ts_performance", ["performance_id"] + chunk, 1000,
-                             upcoming_clause)
-                if data is None:
-                    for field in chunk:
-                        merge(query(session, f"field {field}", "ts_performance", ["performance_id", field], 1000,
-                                    upcoming_clause))
-                else:
-                    if i == 0:
-                        info = (data.get("data") or {}).get("Query::total_records")
-                        logging.info("Rows returned: %d, total_records %s", len(rows(data)), av.text(info))
-                    merge(data)
-            summarize("upcoming performances", [r for r in merged.values() if is_upcoming(r, today)])
+            perfs = [r for r in rows(query(
+                session, "upcoming performances with organization", "ts_performance",
+                ["performance_id", "performance_name", "performance_start_date", "performance_short_description",
+                 "performance_group", "performance_series_name", "performance_organization_id"], 1000,
+                upcoming_clause)) if is_upcoming(r, today)]
+            # Descriptive fields only: no email, tax ID, customer or contacts.
+            orgs = {r["organization_id"]: r for r in rows(query(
+                session, "organizations", "ts_organization", ORGANIZATION_FIELDS, 1000, {"Search::page_size": "1000"}))}
+            logging.info("%d upcoming performances, %d with an organization; %d organizations configured",
+                         len(perfs), sum(1 for r in perfs if r.get("performance_organization_id")), len(orgs))
+            summarize("all organizations", list(orgs.values()))
+            used: Dict[str, List[Dict[str, str]]] = {}
+            for r in perfs:
+                if r.get("performance_organization_id"):
+                    used.setdefault(r["performance_organization_id"], []).append(r)
+            logging.info("=== Organizations of upcoming performances")
+            for oid, performances in sorted(used.items(), key=lambda kv: -len(kv[1])):
+                org = {k: v for k, v in orgs.get(oid, {"organization_id": oid}).items() if v}
+                shows = list(dict.fromkeys(f"{p.get('performance_short_description')} [{p.get('performance_series_name')}]"
+                                           for p in performances))
+                logging.info("%d performances | %s\n    shows: %s", len(performances),
+                             json.dumps(org, ensure_ascii=False)[:1200], json.dumps(shows[:6], ensure_ascii=False))
         finally:
             for handle in HANDLES:
                 try:
