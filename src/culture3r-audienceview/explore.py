@@ -10,7 +10,11 @@ explore.json for the next round.
 Round 1 (run 48164725139) found that the performance business object is
 forbidden (403) but that TSsearchBO (/search) runs queries on "Configured
 Events" (ts_performance) with any of its fields as result members. This round
-gets the upcoming performances and summarizes every field. The Postman
+gets the upcoming performances and summarizes every field. Round 2 (run
+48165196222): OrderBy ...::type DESC and a Clause on the start date work, the
+query with all the fields at once was refused (HTTP 403), related tables
+(keywords, marketing data) are not fields of ts_performance, and articles are
+only template features with empty data fields. The Postman
 collection lists the fields but not the query syntax, so the ordering and
 filter variants are guesses. Only event and article entities are queried.
 
@@ -59,9 +63,6 @@ PERFORMANCE_FIELDS = [
     "performance_display_addon_full_screen", "performance_caps_customer_group", "performance_contract_id",
     "performance_chart_id", "performance_ticket_template_id", "performance_delivery_method_gateway",
 ]
-ARTICLE_FIELDS = ["article_id", "article_name", "article_type", "article_permalink", "article_short_description",
-                  "article_additional_info", "article_redirect", "article_search_id"] + [
-                  f"article_data{i}" for i in range(1, 9)]
 HANDLES: List[str] = []
 
 
@@ -113,50 +114,33 @@ def main() -> int:
     with av.new_session() as session:
         av.authenticate(session, os.environ["AUDIENCEVIEW_PASSWORD"])
         try:
-            short = ["performance_id", "performance_name", "performance_start_date", "performance_url"]
+            # Upcoming performances: a clause on the start date (round 2).
+            # Results come in pages of Search::page_size (default 50).
+            upcoming_clause = {"Query::Clause::0::name": "performance_start_date", "Query::Clause::0::oper": ">=",
+                               "Query::Clause::0::value": today, "Search::page_size": "1000"}
+            merged: Dict[str, Dict[str, str]] = {}
 
-            # 1. Get the upcoming performances: order by start date
-            # descending, or filter on it. The first variant whose first
-            # rows are in the future is used below.
-            variants = {
-                "OrderBy type DESC": {"Query::OrderBy::0::name": "performance_start_date", "Query::OrderBy::0::type": "DESC"},
-                "OrderBy order DESC": {"Query::OrderBy::0::name": "performance_start_date", "Query::OrderBy::0::order": "DESC"},
-                "OrderBy type D": {"Query::OrderBy::0::name": "performance_start_date", "Query::OrderBy::0::type": "D"},
-                "Clause value": {"Query::Clause::0::name": "performance_start_date", "Query::Clause::0::oper": ">=",
-                                 "Query::Clause::0::value": today},
-                "Filter value": {"Query::Filter::0::name": "performance_start_date", "Query::Filter::0::oper": ">=",
-                                 "Query::Filter::0::value": today},
-            }
-            chosen = None
-            for label, extra in variants.items():
-                data = query(session, f"upcoming via {label}", "ts_performance", short, 10, extra)
-                dates = first_dates(data)
-                total = av.text(((data or {}).get("data") or {}).get("Query::total_records"))
-                logging.info("%s: total %s, first start dates %s", label, total, dates)
-                if chosen is None and dates and all(d[:10] >= today for d in dates):
-                    chosen = (label, extra)
-            logging.info("Upcoming performances selected with: %s", chosen and chosen[0])
+            def merge(data: Any) -> None:
+                for r in rows(data):
+                    merged.setdefault(r["performance_id"], {}).update(r)
 
-            # 2. Every non-audit field of the upcoming performances.
-            # Without a working order or filter, read fewer fields of every
-            # performance and keep the upcoming ones here.
-            if chosen:
-                data = query(session, "upcoming, all fields", "ts_performance", PERFORMANCE_FIELDS, 800, chosen[1])
-            else:
-                data = query(session, "all performances, main fields", "ts_performance", PERFORMANCE_FIELDS[:15], 30000)
-            summarize("upcoming performances", [r for r in rows(data) if is_upcoming(r, today)])
-
-            # 3. Fields of related tables, as columns of ts_performance.
-            for field in ["performancekeyword_keyword", "performancecategory_category",
-                          "performancemultidata1_keyword", "performancemarketingdata_data1",
-                          "performancemarketingdata_comment1", "performancelistingtype_listing_type"]:
-                data = query(session, f"related field {field}", "ts_performance",
-                             ["performance_id", "performance_start_date", field], 20,
-                             chosen[1] if chosen else None)
-                summarize(field, rows(data))
-
-            # 4. Configured Articles, with their data1-8 fields.
-            summarize("articles", rows(query(session, "articles", "ts_article", ARTICLE_FIELDS, 300)))
+            # All the fields at once were refused with HTTP 403 (round 2),
+            # so read them a few at a time, and one by one when refused.
+            fields = PERFORMANCE_FIELDS[1:]
+            for i in range(0, len(fields), 6):
+                chunk = fields[i:i + 6]
+                data = query(session, f"fields {chunk[0]}..", "ts_performance", ["performance_id"] + chunk, 1000,
+                             upcoming_clause)
+                if data is None:
+                    for field in chunk:
+                        merge(query(session, f"field {field}", "ts_performance", ["performance_id", field], 1000,
+                                    upcoming_clause))
+                else:
+                    if i == 0:
+                        info = (data.get("data") or {}).get("Query::total_records")
+                        logging.info("Rows returned: %d, total_records %s", len(rows(data)), av.text(info))
+                    merge(data)
+            summarize("upcoming performances", [r for r in merged.values() if is_upcoming(r, today)])
         finally:
             for handle in HANDLES:
                 try:
