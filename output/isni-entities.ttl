@@ -309,6 +309,7 @@ isni:0000000052814648 a schema:Person ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
             schema:value "00086778415" ] ;
+    schema:memberOf isni:0000000106717668 ;
     schema:name "Les McKeown" ;
     schema:sameAs <http://musicbrainz.org/artist/8eb430da-b920-4a98-b89a-eae6ca06dcfa> ;
     schema:url <http://www.lesmckeown.com/> .
@@ -371,13 +372,13 @@ isni:0000000055099803 a schema:Person ;
         wd:Q713200 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00147744943" ],
-        [ a schema:PropertyValue ;
-            schema:propertyID "IPI" ;
             schema:value "00147745156" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00152599647" ] ;
+            schema:value "00152599647" ],
+        [ a schema:PropertyValue ;
+            schema:propertyID "IPI" ;
+            schema:value "00147744943" ] ;
     schema:name "Michèle Torr" ;
     schema:sameAs <http://musicbrainz.org/artist/c79a6307-1861-4115-9f4b-a0cc47fb686a> ;
     schema:url <http://www.micheletorr.com/> .
@@ -501,10 +502,10 @@ isni:0000000055573421 a schema:Person ;
             schema:value "00476089222" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00476088715" ],
+            schema:value "00476089026" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00476089026" ] ;
+            schema:value "00476088715" ] ;
     schema:name "Teddy Geiger" ;
     schema:sameAs <http://musicbrainz.org/artist/e54820fc-02c2-46be-ab4c-593dfd63dc44> ;
     schema:url <http://teddygeiger.com/>,
@@ -666,6 +667,7 @@ isni:0000000072480681 a schema:Person ;
 
 isni:0000000072487066 a schema:Person ;
     schema:alternateName "Joseph Armand Roch Voisine",
+        "Joseph Armand Voisine",
         "Rock Voisine",
         "Рок Вуазин",
         "Ռոք Վուազին",
@@ -1357,6 +1359,7 @@ isni:0000000073690162 a schema:Person ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
             schema:value "00496198597" ] ;
+    schema:memberOf isni:0000000470963718 ;
     schema:name "Pascale Picard" ;
     schema:sameAs <http://musicbrainz.org/artist/fcefd737-e222-4086-a868-9a2b459ccb57> ;
     schema:url <http://www.pascalepicard.com/> .
@@ -1594,9 +1597,9 @@ isni:0000000073748811 a schema:Person ;
     schema:url <http://www.pagliaro.ca/> .
 
 isni:0000000073754306 a schema:Person ;
-    schema:alternateName "GEDDY LEE WEINRIB",
-        "Gary Lee Weinrib",
+    schema:alternateName "Gary Lee Weinrib",
         "Gary Weinrib",
+        "Geddy Lee Weinrib",
         "Gordon Lee",
         "Lee",
         "WEINRIB GEDDY LEE",
@@ -3131,7 +3134,8 @@ isni:0000000078803218 a schema:Person ;
     schema:birthDate "1978"^^xsd:gYear ;
     schema:hasOccupation wd:Q36180,
         wd:Q713200 ;
-    schema:name "Stewart Goodyear" .
+    schema:name "Stewart Goodyear" ;
+    schema:url <http://www.stewartgoodyearpiano.com/> .
 
 isni:0000000078819885 a schema:Person ;
     schema:alternateName "Fred George Lays",
@@ -3169,13 +3173,13 @@ isni:0000000078892409 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
+            schema:value "00246129768" ],
+        [ a schema:PropertyValue ;
+            schema:propertyID "IPI" ;
             schema:value "00428409747" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00246129866" ],
-        [ a schema:PropertyValue ;
-            schema:propertyID "IPI" ;
-            schema:value "00246129768" ] ;
+            schema:value "00246129866" ] ;
     schema:name "Bruce Guthro" ;
     schema:sameAs <http://musicbrainz.org/artist/68915496-42f9-40bc-88b9-da3f0d308f52> ;
     schema:url <http://www.bruceguthro.com/> .
@@ -3361,10 +3365,10 @@ isni:0000000079982983 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00543581448" ],
+            schema:value "00128126757" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00128126757" ] ;
+            schema:value "00543581448" ] ;
     schema:name "Basia Bulat" ;
     schema:sameAs <http://musicbrainz.org/artist/0b483ac2-aaf0-466b-a5f7-daa8b9c4de20> ;
     schema:url <http://basiabulat.com/> .
@@ -3482,13 +3486,13 @@ isni:0000000080156697 a schema:Person ;
             schema:value "00266609639" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00263880152" ],
+            schema:value "00263879913" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
             schema:value "00263879815" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00263879913" ] ;
+            schema:value "00263880152" ] ;
     schema:name "Natasha St‐Pier" ;
     schema:sameAs <http://musicbrainz.org/artist/75433c64-f96a-4454-9b62-2005fe59acbc> ;
     schema:url <http://www.natasha-stpier.com/> .
@@ -3781,6 +3785,13 @@ isni:0000000081686120 a schema:Person ;
     schema:hasOccupation wd:Q644687 ;
     schema:name "Jens Rosing" .
 
+isni:0000000081697233 a schema:Person ;
+    schema:alternateName "Berg" ;
+    schema:birthDate "1968"^^xsd:gYear ;
+    schema:hasOccupation wd:Q177220,
+        wd:Q713200 ;
+    schema:name "Nathan Berg" .
+
 isni:0000000081718292 a schema:Person ;
     schema:alternateName "Ivan A. Vishnegradsky",
         "Ivan A. Višnegradskij",
@@ -4031,10 +4042,10 @@ isni:0000000083890598 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00063483767" ],
+            schema:value "00063483669" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00063483669" ] ;
+            schema:value "00063483767" ] ;
     schema:name "David Clayton-Thomas" ;
     schema:sameAs <http://musicbrainz.org/artist/12636e82-b355-422b-82a0-ad0204260db8> ;
     schema:url <http://www.davidclaytonthomas.com/> .
@@ -4429,10 +4440,10 @@ isni:0000000094126675 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00026264103" ],
+            schema:value "00058082767" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00058082767" ] ;
+            schema:value "00026264103" ] ;
     schema:memberOf isni:000000012358764X ;
     schema:name "Robbie Robertson" ;
     schema:sameAs <http://musicbrainz.org/artist/a0920ae6-2968-4f92-ac14-67448452bd18> .
@@ -4763,20 +4774,6 @@ isni:0000000106702087 a schema:Organization ;
     schema:name "Ensemble Caprice" ;
     schema:sameAs <http://musicbrainz.org/artist/ed09b0a6-4309-492a-ab06-11339945eae5> ;
     schema:url <http://ensemblecaprice.com/> .
-
-isni:0000000106717668 a schema:Organization ;
-    schema:address [ a schema:PostalAddress ;
-            schema:addressCountry "GB" ] ;
-    schema:alternateName "Bay City Rollers (Musical quintet)",
-        "Bay City Rollers (hudební kvinteto)",
-        "Bay City Rollers The",
-        "Rollers",
-        "The Bay City Rollers",
-        "ベイ・シティ・ローラーズ" ;
-    schema:dissolutionDate "1987"^^xsd:gYear ;
-    schema:foundingDate "1967"^^xsd:gYear ;
-    schema:name "Bay City Rollers" ;
-    schema:sameAs <http://musicbrainz.org/artist/28cc1f98-add6-49d5-820a-ce973ee2954b> .
 
 isni:0000000106718388 a schema:Organization ;
     schema:address [ a schema:PostalAddress ;
@@ -5239,7 +5236,7 @@ isni:0000000109399984 a schema:Person ;
         "Buffy Sainte Marie",
         "Buffy Sainte Mary",
         "Buffy Sainte- Marie",
-        "Buffy Sainte-Marie",
+        "Buffy Sainte‐Marie",
         "Buffy St. Marie",
         "Buffy Ste-Marie",
         "Баффи Сент-Мари",
@@ -5252,10 +5249,10 @@ isni:0000000109399984 a schema:Person ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
             schema:value "00027255689" ] ;
-    schema:name "Buffy Sainte‐Marie" ;
+    schema:name "Buffy Sainte-Marie" ;
     schema:sameAs <http://musicbrainz.org/artist/7b1a3022-6f4d-4c6b-acb3-bfa8919222b9> ;
-    schema:url <http://buffysainte-marie.com/>,
-        <http://www.creative-native.com/> .
+    schema:url <http://www.creative-native.com/>,
+        <https://buffysainte-marie.com/> .
 
 isni:0000000109406777 a schema:Organization ;
     schema:address [ a schema:PostalAddress ;
@@ -6007,10 +6004,10 @@ isni:0000000114791155 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00560014200" ],
+            schema:value "00584058136" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00584058136" ] ;
+            schema:value "00560014200" ] ;
     schema:name "Coeur de pirate" ;
     schema:sameAs <http://musicbrainz.org/artist/130e7bd0-6d34-48a9-822f-03eff7ea95d4>,
         <http://musicbrainz.org/artist/3cc56c54-f5d5-4293-964f-27398783d700> ;
@@ -6768,6 +6765,12 @@ isni:0000000119453104 a schema:Organization ;
     schema:name "Spoons" ;
     schema:sameAs <http://musicbrainz.org/artist/b769ad6f-a959-44ca-98a0-5b13cdfae511> .
 
+isni:000000011945887X a schema:Person ;
+    schema:alternateName "دانييل برولكس" ;
+    schema:birthDate "1952-10-12"^^xsd:date ;
+    schema:hasOccupation wd:Q33999 ;
+    schema:name "Danielle Proulx" .
+
 isni:0000000119483709 a schema:Person ;
     schema:alternateName "HERVE ROY",
         "Roy" ;
@@ -6846,16 +6849,16 @@ isni:0000000119586652 a schema:Organization ;
     schema:foundingDate "2002"^^xsd:gYear ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00287196715" ],
+            schema:value "00503648466" ],
+        [ a schema:PropertyValue ;
+            schema:propertyID "IPI" ;
+            schema:value "00264227473" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
             schema:value "00287202268" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00503648466" ],
-        [ a schema:PropertyValue ;
-            schema:propertyID "IPI" ;
-            schema:value "00264227473" ],
+            schema:value "00287196715" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
             schema:value "00288827013" ] ;
@@ -8467,10 +8470,10 @@ isni:000000036862973X a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00213909579" ],
+            schema:value "00037315987" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00037315987" ] ;
+            schema:value "00213909579" ] ;
     schema:name "Adelmo Fornaciari" ;
     schema:sameAs <http://musicbrainz.org/artist/00ed154e-8679-42f0-8f42-e59bd7e185af>,
         <http://musicbrainz.org/artist/0704ec2b-1f09-44fb-b79a-904ce662c909> ;
@@ -8769,10 +8772,10 @@ isni:0000000383852999 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00128952551" ],
+            schema:value "00179521055" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00179521055" ] ;
+            schema:value "00128952551" ] ;
     schema:memberOf isni:000000011526500X,
         isni:0000000122905407,
         isni:0000000470707714 ;
@@ -9267,13 +9270,13 @@ isni:0000000439836390 a schema:Person ;
     schema:name "Wapistan" .
 
 isni:0000000439837094 a schema:Person ;
-    schema:alternateName "Farruquito",
-        "Juan Manuel Fernandez Montoya",
+    schema:alternateName "Juan Manuel Fernandez Montoya",
         "Juan Manuel Fernández",
-        "Juan Manuel Fernández Montoya" ;
+        "Juan Manuel Fernández Montoya",
+        "Juan Manuel Fernández Montoya Farruquito" ;
     schema:birthDate "1982"^^xsd:gYear ;
     schema:hasOccupation wd:Q713200 ;
-    schema:name "Juan Manuel Fernández Montoya Farruquito" .
+    schema:name "Farruquito" .
 
 isni:0000000439992000 a schema:Person ;
     schema:alternateName "Sofia Nolan" ;
@@ -9984,10 +9987,10 @@ isni:0000000467007821 a schema:Person ;
     schema:hasOccupation wd:Q713200 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00691251150" ],
+            schema:value "00691251248" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "00691251248" ] ;
+            schema:value "00691251150" ] ;
     schema:name "Jayli Wolf" ;
     schema:sameAs <http://musicbrainz.org/artist/da53db3c-303a-4e7b-a38e-1dd36082d25e> .
 
@@ -10546,11 +10549,10 @@ isni:0000000480817482 a schema:Organization ;
             schema:addressCountry "CA" ;
             schema:addressLocality "Montréal" ;
             schema:addressRegion "QC" ] ;
-    schema:alternateName "OF",
-        "OFC",
-        "Orchestre de la francophonie canadienne" ;
+    schema:alternateName "OFC",
+        "Orchestre de la Francophonie" ;
     schema:foundingDate "2001"^^xsd:gYear ;
-    schema:name "Orchestre de la Francophonie" ;
+    schema:name "Orchestre de la francophonie canadienne" ;
     schema:sameAs <http://musicbrainz.org/artist/79641181-b9a7-4a4a-a467-d41c4d32b3e0> ;
     schema:url <http://www.orchestrefranco.com/> .
 
@@ -10663,6 +10665,10 @@ isni:0000000483217677 a schema:Person ;
     schema:alternateName "Marie-Claude Saint-Laurent" ;
     schema:hasOccupation wd:Q36180 ;
     schema:name "Marie-Claude St-Laurent" .
+
+isni:0000000483220163 a schema:Person ;
+    schema:hasOccupation wd:Q36180 ;
+    schema:name "Danielle Proulx" .
 
 isni:0000000483238312 a schema:Person ;
     schema:name "Amélie Rajotte" .
@@ -10984,10 +10990,10 @@ isni:0000000507935201 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "01219264266" ],
+            schema:value "01073439949" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "01073439949" ] ;
+            schema:value "01219264266" ] ;
     schema:name "Zaho de Sagazan" ;
     schema:sameAs <http://musicbrainz.org/artist/87685458-1aef-49b7-945b-03a892d9c482> ;
     schema:url <https://zahodesagazan.store/> .
@@ -11085,10 +11091,10 @@ isni:0000000511738630 a schema:Person ;
         wd:Q822146 ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "01219264266" ],
+            schema:value "01073439949" ],
         [ a schema:PropertyValue ;
             schema:propertyID "IPI" ;
-            schema:value "01073439949" ] ;
+            schema:value "01219264266" ] ;
     schema:name "Zaho de Sagazan" ;
     schema:sameAs <http://musicbrainz.org/artist/87685458-1aef-49b7-945b-03a892d9c482> ;
     schema:url <https://zahodesagazan.store/> .
@@ -11169,4 +11175,18 @@ isni:0000000075607350 a schema:Person ;
     schema:name "Alan Doyle" ;
     schema:sameAs <http://musicbrainz.org/artist/464568c7-22fc-4e2d-821d-a196041f7492> ;
     schema:url <http://alandoyle.ca/> .
+
+isni:0000000106717668 a schema:Organization ;
+    schema:address [ a schema:PostalAddress ;
+            schema:addressCountry "GB" ] ;
+    schema:alternateName "Bay City Rollers (Musical quintet)",
+        "Bay City Rollers (hudební kvinteto)",
+        "Bay City Rollers The",
+        "Rollers",
+        "The Bay City Rollers",
+        "ベイ・シティ・ローラーズ" ;
+    schema:dissolutionDate "1987"^^xsd:gYear ;
+    schema:foundingDate "1967"^^xsd:gYear ;
+    schema:name "Bay City Rollers" ;
+    schema:sameAs <http://musicbrainz.org/artist/28cc1f98-add6-49d5-820a-ce973ee2954b> .
 
