@@ -272,10 +272,18 @@ def price(value: Any) -> Optional[str]:
         return None
 
 
-def ticket_url(performance_id: str) -> str:
-    """The seat map of a performance: the ticket link culture3r.com uses."""
-    return (f"{ONLINE}mapSelect.asp?doWork::WSmap::loadMap=Load&createBO::WSmap=1"
-            f"&BOparam::WSmap::loadMap::performance_ids={performance_id}")
+def ticket_url(row: Dict[str, Any]) -> str:
+    """The ticket page of a performance, chosen the way culture3r.com does:
+    the seat map (mapSelect) for reserved seating, otherwise best available
+    (seatSelect). The seat map of a general admission performance only says
+    the page isn't available; seatSelect works for both kinds, so it is also
+    used when venue_type has another value."""
+    performance_id = text(row.get("id"))
+    if text(row.get("venue_type")) == "reserved":
+        return (f"{ONLINE}mapSelect.asp?doWork::WSmap::loadMap=Load&createBO::WSmap=1"
+                f"&BOparam::WSmap::loadMap::performance_ids={performance_id}")
+    return (f"{ONLINE}seatSelect.asp?createBO::WSmap=1"
+            f"&BOparam::WSmap::loadBestAvailable::performance_ids={performance_id}")
 
 
 def heading(row: Dict[str, Any]) -> str:
@@ -465,8 +473,7 @@ def event_type(row: Dict[str, Any]) -> Optional[str]:
 
 
 def add_offer(g: Graph, event: URIRef, row: Dict[str, Any]) -> None:
-    performance_id = text(row.get("id"))
-    url = ticket_url(performance_id)
+    url = ticket_url(row)
     status = text(row.get("availability_status"))
     low, high = (None, None) if status in NO_SALES else (price(row.get("min_price")), price(row.get("max_price")))
     low, high = low or high, high or low
@@ -507,7 +514,7 @@ def add_event(g: Graph, rows: List[Dict[str, Any]], iri: URIRef, culture3r: URIR
     description = next((html_to_text(r.get("description")) for r in rows if text(r.get("description"))), "")
     if description:
         g.add((iri, SCHEMA.description, Literal(description, lang="fr")))
-    g.add((iri, SCHEMA.url, URIRef(ticket_url(text(first.get("id"))))))
+    g.add((iri, SCHEMA.url, URIRef(ticket_url(first))))
     start = parse_datetime(first.get("start_date"))
     end = parse_datetime(last.get("end_date")) or (parse_datetime(last.get("start_date")) if len(rows) > 1 else None)
     run = exhibition_run(first) if len(rows) > 1 or is_exhibition_slot(first) else None

@@ -60,7 +60,8 @@ upcoming slot to the last one.
 
 | AudienceView `SearchResults` | JSON-LD |
 |---|---|
-| `id` (performance GUID) | Event `@id` `https://billets.culture3r.com/id/<id>`, and `schema:identifier`. `schema:url` is the seat map, `https://billets.culture3r.com/Online/mapSelect.asp?doWork::WSmap::loadMap=Load&createBO::WSmap=1&BOparam::WSmap::loadMap::performance_ids=<id>` (the link culture3r.com uses). |
+| `id` (performance GUID) | Event `@id` `https://billets.culture3r.com/id/<id>`, and `schema:identifier`. `schema:url` is the ticket page (see `venue_type`). |
+| `venue_type` | Which ticket page `schema:url` and the offer's `url` link to, the same choice culture3r.com makes: `reserved` → the seat map, `https://billets.culture3r.com/Online/mapSelect.asp?doWork::WSmap::loadMap=Load&createBO::WSmap=1&BOparam::WSmap::loadMap::performance_ids=<id>`; `general admission` (or anything else) → best available, `https://billets.culture3r.com/Online/seatSelect.asp?createBO::WSmap=1&BOparam::WSmap::loadBestAvailable::performance_ids=<id>`. The seat map of a general admission performance only says the page isn't available (checked 2026-12-10); best available works for both kinds. |
 | `short_description` + the description's first `<h2>` | `schema:name` @fr, as "ARTIST – TITLE" ("SAM BRETON – GA-LÉ ALLER"), the way culture3r.com shows it (identical for 224 of 230 performances on 2026-11-30). Only `short_description` when there is no `<h2>`. (`name` is an internal code such as `CEG_20261203`, so it isn't used.) |
 | `description` (HTML) | `schema:description` @fr, as plain text |
 | `start_date` | `schema:startDate`, America/Toronto |
@@ -70,7 +71,7 @@ upcoming slot to the last one.
 | `venue_short_description` | `schema:location` → `schema:Place` `https://billets.culture3r.com/id/venue-<name>`, `schema:sameAs` its Artsdata ID from `VENUES`. (`venue_name` and `venue_id` differ per seating plan, e.g. "Salle J.- Antonio-Thompson_réservé" and "... AdmGen".) |
 | `street`, `city`, `state` (QC or CA-QC), `zip`, `country` | the Place's `schema:PostalAddress` (region becomes QC) |
 | `series_name`, `organization_short_description`, `organization_id` | `schema:organizer`: for `series_name` "AS-Location" (rentals), the renter, `Organization` `https://billets.culture3r.com/id/<organization_id>` named `organization_short_description`; otherwise Culture Trois-Rivières (K16-40) |
-| `min_price`, `max_price` | `schema:offers`: `Offer` with `price` when they are equal, otherwise `AggregateOffer` with `lowPrice`/`highPrice`; CAD; `url` is the seat map. A maximum price of 0 adds `schema:isAccessibleForFree` true, except when sales aren't open (see below). |
+| `min_price`, `max_price` | `schema:offers`: `Offer` with `price` when they are equal, otherwise `AggregateOffer` with `lowPrice`/`highPrice`; CAD; `url` is the ticket page (see `venue_type`). A maximum price of 0 adds `schema:isAccessibleForFree` true, except when sales aren't open (see below). |
 | `availability_status` | Offer `schema:availability`: E, G → InStock; L → LimitedAvailability; S → SoldOut. U (sales not open: `availability_num` -1, prices 0.00) → no availability and no price (`NO_SALES`) |
 | `on_sale_date` | Offer `schema:validFrom` (always empty so far) |
 | (constant) | `schema:eventStatus` EventScheduled (`sales_status` is always S, and there is no cancelled flag); `schema:eventAttendanceMode` Offline |
@@ -80,7 +81,7 @@ these are producers and agencies such as "Productions Phaneuf" or "Ko Scène inc
 représenté par Agence Agora". Also `type` (always "Représentation régulière"),
 `keywords` (internal codes like `CEG_20261203`), `group`, `data1`, `data3`–`data5`
 (title lines), `data6` (phone), `data7`, `data8`, `data10`–`data16` (codes),
-`venue_type`, `sales_type`, `options` and `access`. There are no performers in
+`sales_type`, `options` and `access`. There are no performers in
 the data: `short_description` is the artist for humour and chanson but the
 title for theatre.
 
