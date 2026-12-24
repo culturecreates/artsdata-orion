@@ -1,303 +1,5 @@
 [
   {
-    "@id": "https://newcitygas.com/event/dj-pauly-d-billy-od-216008/",
-    "https://ogp.me/ns#locale": [
-      {
-        "@language": "fr-ca",
-        "@value": "fr_CA"
-      }
-    ],
-    "https://ogp.me/ns#type": [
-      {
-        "@language": "fr-ca",
-        "@value": "article"
-      }
-    ],
-    "https://ogp.me/ns#locale:alternate": [
-      {
-        "@language": "fr-ca",
-        "@value": "en_US"
-      }
-    ],
-    "https://ogp.me/ns#title": [
-      {
-        "@language": "fr-ca",
-        "@value": "DJ PAULY D » New City Gas"
-      }
-    ],
-    "https://ogp.me/ns#url": [
-      {
-        "@language": "fr-ca",
-        "@value": "https://newcitygas.com/event/dj-pauly-d-billy-od-216008/"
-      }
-    ],
-    "https://ogp.me/ns#site_name": [
-      {
-        "@language": "fr-ca",
-        "@value": "New City Gas"
-      }
-    ],
-    "article:publisher": [
-      {
-        "@language": "fr-ca",
-        "@value": "https://www.facebook.com/newcitygas"
-      }
-    ],
-    "article:section": [
-      {
-        "@language": "fr-ca",
-        "@value": "Spectacle"
-      }
-    ],
-    "https://ogp.me/ns#updated_time": [
-      {
-        "@language": "fr-ca",
-        "@value": "2026-12-09T13:05:10-05:00"
-      }
-    ],
-    "https://api.w.org/": [
-      {
-        "@id": "https://newcitygas.com/wp-json/"
-      }
-    ]
-  },
-  {
-    "@id": "https://newcitygas.com/genid/f739c2e139542c8c",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://tixr.com/e/216008"
-      }
-    ],
-    "http://schema.org/price": [
-      {
-        "@language": "fr",
-        "@value": "25.00"
-      }
-    ],
-    "http://schema.org/priceCurrency": [
-      {
-        "@language": "fr",
-        "@value": "CAD"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "fr",
-        "@value": "Admission générale"
-      }
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ]
-  },
-  {
-    "@id": "https://newcitygas.com/genid/94ec0db9ebb2494b",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://tixr.com/e/216008"
-      }
-    ],
-    "http://schema.org/priceCurrency": [
-      {
-        "@language": "fr",
-        "@value": "CAD"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "fr",
-        "@value": "Billet VIP"
-      }
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ]
-  },
-  {
-    "@id": "https://newcitygas.com/genid/e03d5cfed6152435",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://newcitygas.com/event/dj-pauly-d-billy-od-216008/#reservations"
-      }
-    ],
-    "http://schema.org/validFrom": [
-      {
-        "@type": "http://schema.org/Date",
-        "@value": "2026-11-23T15:59:05-05:00"
-      }
-    ],
-    "http://schema.org/priceSpecification": [
-      {
-        "@id": "https://newcitygas.com/genid/1d9724876b76a9ab"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "fr",
-        "@value": "Réservation de table"
-      }
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ]
-  },
-  {
-    "@id": "https://newcitygas.com/genid/1d9724876b76a9ab",
-    "@type": [
-      "http://schema.org/PriceSpecification"
-    ],
-    "http://schema.org/price": [
-      {
-        "@language": "fr",
-        "@value": "By request"
-      }
-    ],
-    "http://schema.org/priceCurrency": [
-      {
-        "@language": "fr",
-        "@value": "CAD"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "fr",
-        "@value": "Prix sur demande (selon la table ou la bouteille choisie)"
-      }
-    ]
-  },
-  {
-    "@id": "https://newcitygas.com/place/new-city-gas",
-    "@type": [
-      "http://schema.org/Place"
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "fr",
-        "@value": "New City Gas"
-      },
-      {
-        "@language": "en",
-        "@value": "New City Gas"
-      }
-    ],
-    "http://schema.org/sameAs": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/K4-1376"
-      }
-    ],
-    "http://schema.org/address": [
-      {
-        "@id": "https://newcitygas.com/place/new-city-gas#address"
-      }
-    ]
-  },
-  {
-    "@id": "https://newcitygas.com/place/new-city-gas#address",
-    "@type": [
-      "http://schema.org/PostalAddress"
-    ],
-    "http://schema.org/streetAddress": [
-      {
-        "@value": "950 rue Ottawa"
-      }
-    ],
-    "http://schema.org/addressLocality": [
-      {
-        "@value": "Montréal"
-      }
-    ],
-    "http://schema.org/addressRegion": [
-      {
-        "@value": "QC"
-      }
-    ],
-    "http://schema.org/postalCode": [
-      {
-        "@value": "H3C1S4"
-      }
-    ],
-    "http://schema.org/addressCountry": [
-      {
-        "@value": "CA"
-      }
-    ]
-  },
-  {
-    "@id": "https://newcitygas.com/event/dj-pauly-d-billy-od-216008/#event",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://schema.org/Date",
-        "@value": "2026-12-19T21:00:00-05:00"
-      }
-    ],
-    "http://schema.org/endDate": [
-      {
-        "@type": "http://schema.org/Date",
-        "@value": "2026-12-20T03:00:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://newcitygas.com/event/dj-pauly-d-billy-od-216008/"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://newcitygas.com/wp-content/uploads/2026/11/NCG26_DJPAULYD_Flyer_Square_1080x1080-2.jpg"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://newcitygas.com/genid/f739c2e139542c8c"
-      },
-      {
-        "@id": "https://newcitygas.com/genid/94ec0db9ebb2494b"
-      },
-      {
-        "@id": "https://newcitygas.com/genid/e03d5cfed6152435"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://newcitygas.com/event/dj-pauly-d-billy-od-216008/"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "fr",
-        "@value": "DJ PAULY D"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://newcitygas.com/place/new-city-gas"
-      }
-    ]
-  },
-  {
     "@id": "https://newcitygas.com/event/josh-baker-jay-pryor-211074/",
     "https://ogp.me/ns#locale": [
       {
@@ -449,6 +151,87 @@
     ]
   },
   {
+    "@id": "https://newcitygas.com/genid/1d9724876b76a9ab",
+    "@type": [
+      "http://schema.org/PriceSpecification"
+    ],
+    "http://schema.org/price": [
+      {
+        "@language": "fr",
+        "@value": "By request"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "fr",
+        "@value": "CAD"
+      }
+    ],
+    "http://schema.org/description": [
+      {
+        "@language": "fr",
+        "@value": "Prix sur demande (selon la table ou la bouteille choisie)"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/place/new-city-gas",
+    "@type": [
+      "http://schema.org/Place"
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "New City Gas"
+      },
+      {
+        "@language": "en",
+        "@value": "New City Gas"
+      }
+    ],
+    "http://schema.org/sameAs": [
+      {
+        "@id": "http://kg.artsdata.ca/resource/K4-1376"
+      }
+    ],
+    "http://schema.org/address": [
+      {
+        "@id": "https://newcitygas.com/place/new-city-gas#address"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/place/new-city-gas#address",
+    "@type": [
+      "http://schema.org/PostalAddress"
+    ],
+    "http://schema.org/streetAddress": [
+      {
+        "@value": "950 rue Ottawa"
+      }
+    ],
+    "http://schema.org/addressLocality": [
+      {
+        "@value": "Montréal"
+      }
+    ],
+    "http://schema.org/addressRegion": [
+      {
+        "@value": "QC"
+      }
+    ],
+    "http://schema.org/postalCode": [
+      {
+        "@value": "H3C1S4"
+      }
+    ],
+    "http://schema.org/addressCountry": [
+      {
+        "@value": "CA"
+      }
+    ]
+  },
+  {
     "@id": "https://newcitygas.com/event/josh-baker-jay-pryor-211074/#event",
     "@type": [
       "http://schema.org/Event"
@@ -561,7 +344,7 @@
     "https://ogp.me/ns#updated_time": [
       {
         "@language": "fr-ca",
-        "@value": "2026-12-01T16:18:49-05:00"
+        "@value": "2026-12-23T17:22:33-05:00"
       }
     ],
     "https://api.w.org/": [
@@ -689,7 +472,7 @@
     ],
     "http://schema.org/image": [
       {
-        "@id": "https://newcitygas.com/wp-content/uploads/2026/12/LUMEN_MADDIX_Flyer_Square_1080x1080.jpg"
+        "@id": "https://newcitygas.com/wp-content/uploads/2026/12/LUMEN_MADDIX_Flyer_Square_1080x1080-2.jpg"
       }
     ],
     "http://schema.org/offers": [
@@ -778,7 +561,7 @@
     "https://ogp.me/ns#updated_time": [
       {
         "@language": "fr-ca",
-        "@value": "2026-11-17T15:59:16-05:00"
+        "@value": "2026-12-18T15:26:25-05:00"
       }
     ],
     "https://api.w.org/": [
@@ -906,7 +689,7 @@
     ],
     "http://schema.org/image": [
       {
-        "@id": "https://newcitygas.com/wp-content/uploads/2026/11/LUMEN_BAKERMAT_Flyer_Square_1080x1080-1.jpg"
+        "@id": "https://newcitygas.com/wp-content/uploads/2026/11/LUMEN_BAKERMAT_Flyer_Square_1080x1080-3.jpg"
       }
     ],
     "http://schema.org/offers": [
@@ -995,7 +778,7 @@
     "https://ogp.me/ns#updated_time": [
       {
         "@language": "fr-ca",
-        "@value": "2026-11-11T15:55:36-05:00"
+        "@value": "2026-12-11T13:18:42-05:00"
       }
     ],
     "https://api.w.org/": [
@@ -1107,7 +890,7 @@
     "http://schema.org/startDate": [
       {
         "@type": "http://schema.org/Date",
-        "@value": "2026-12-31T21:00:00-05:00"
+        "@value": "2026-12-31T22:30:00-05:00"
       }
     ],
     "http://schema.org/endDate": [
@@ -1146,6 +929,428 @@
       {
         "@language": "fr",
         "@value": "PAUZA, Paskal Daze, Mezz | NYE 2027"
+      }
+    ],
+    "http://schema.org/eventStatus": [
+      {
+        "@id": "http://schema.org/EventScheduled"
+      }
+    ],
+    "http://schema.org/location": [
+      {
+        "@id": "https://newcitygas.com/place/new-city-gas"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/event/cedric-gervais-219792/",
+    "https://ogp.me/ns#locale": [
+      {
+        "@language": "fr-ca",
+        "@value": "fr_CA"
+      }
+    ],
+    "https://ogp.me/ns#type": [
+      {
+        "@language": "fr-ca",
+        "@value": "article"
+      }
+    ],
+    "https://ogp.me/ns#locale:alternate": [
+      {
+        "@language": "fr-ca",
+        "@value": "en_US"
+      }
+    ],
+    "https://ogp.me/ns#title": [
+      {
+        "@language": "fr-ca",
+        "@value": "Cedric Gervais, Chrissandro, Malena » New City Gas"
+      }
+    ],
+    "https://ogp.me/ns#url": [
+      {
+        "@language": "fr-ca",
+        "@value": "https://newcitygas.com/event/cedric-gervais-219792/"
+      }
+    ],
+    "https://ogp.me/ns#site_name": [
+      {
+        "@language": "fr-ca",
+        "@value": "New City Gas"
+      }
+    ],
+    "article:publisher": [
+      {
+        "@language": "fr-ca",
+        "@value": "https://www.facebook.com/newcitygas"
+      }
+    ],
+    "article:section": [
+      {
+        "@language": "fr-ca",
+        "@value": "Spectacle"
+      }
+    ],
+    "https://api.w.org/": [
+      {
+        "@id": "https://newcitygas.com/wp-json/"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/dc244c3ac0b00ac7",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://tixr.com/e/219792"
+      }
+    ],
+    "http://schema.org/price": [
+      {
+        "@language": "fr",
+        "@value": "25.00"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "fr",
+        "@value": "CAD"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Admission générale"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/b015398923e0adb8",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://tixr.com/e/219792"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "fr",
+        "@value": "CAD"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Billet VIP"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/ed7f7fe20c0c15eb",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://newcitygas.com/event/cedric-gervais-219792/#reservations"
+      }
+    ],
+    "http://schema.org/validFrom": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2026-12-23T16:00:08-05:00"
+      }
+    ],
+    "http://schema.org/priceSpecification": [
+      {
+        "@id": "https://newcitygas.com/genid/1d9724876b76a9ab"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Réservation de table"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/event/cedric-gervais-219792/#event",
+    "@type": [
+      "http://schema.org/Event"
+    ],
+    "http://schema.org/startDate": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-01-15T22:00:00-05:00"
+      }
+    ],
+    "http://schema.org/endDate": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-01-16T03:00:00-05:00"
+      }
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://newcitygas.com/event/cedric-gervais-219792/"
+      }
+    ],
+    "http://schema.org/image": [
+      {
+        "@id": "https://newcitygas.com/wp-content/uploads/2026/12/BAZART_15_01_27_-CEDRIC-GERVAIS_Square_1080x1080.jpg"
+      }
+    ],
+    "http://schema.org/offers": [
+      {
+        "@id": "https://newcitygas.com/genid/dc244c3ac0b00ac7"
+      },
+      {
+        "@id": "https://newcitygas.com/genid/b015398923e0adb8"
+      },
+      {
+        "@id": "https://newcitygas.com/genid/ed7f7fe20c0c15eb"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://newcitygas.com/event/cedric-gervais-219792/"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Cedric Gervais, Chrissandro, Malena"
+      }
+    ],
+    "http://schema.org/eventStatus": [
+      {
+        "@id": "http://schema.org/EventScheduled"
+      }
+    ],
+    "http://schema.org/location": [
+      {
+        "@id": "https://newcitygas.com/place/new-city-gas"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/event/sapian-219793/",
+    "https://ogp.me/ns#locale": [
+      {
+        "@language": "fr-ca",
+        "@value": "fr_CA"
+      }
+    ],
+    "https://ogp.me/ns#type": [
+      {
+        "@language": "fr-ca",
+        "@value": "article"
+      }
+    ],
+    "https://ogp.me/ns#locale:alternate": [
+      {
+        "@language": "fr-ca",
+        "@value": "en_US"
+      }
+    ],
+    "https://ogp.me/ns#title": [
+      {
+        "@language": "fr-ca",
+        "@value": "Sapian, Mezz b2b Eviatar » New City Gas"
+      }
+    ],
+    "https://ogp.me/ns#url": [
+      {
+        "@language": "fr-ca",
+        "@value": "https://newcitygas.com/event/sapian-219793/"
+      }
+    ],
+    "https://ogp.me/ns#site_name": [
+      {
+        "@language": "fr-ca",
+        "@value": "New City Gas"
+      }
+    ],
+    "article:publisher": [
+      {
+        "@language": "fr-ca",
+        "@value": "https://www.facebook.com/newcitygas"
+      }
+    ],
+    "article:section": [
+      {
+        "@language": "fr-ca",
+        "@value": "Spectacle"
+      }
+    ],
+    "https://api.w.org/": [
+      {
+        "@id": "https://newcitygas.com/wp-json/"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/69153107110d7eb7",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://tixr.com/e/219793"
+      }
+    ],
+    "http://schema.org/price": [
+      {
+        "@language": "fr",
+        "@value": "25.00"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "fr",
+        "@value": "CAD"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Admission générale"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/b571d601e1ecefe6",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://tixr.com/e/219793"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "fr",
+        "@value": "CAD"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Billet VIP"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/779da8717a271f6b",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://newcitygas.com/event/sapian-219793/#reservations"
+      }
+    ],
+    "http://schema.org/validFrom": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2026-12-23T16:00:51-05:00"
+      }
+    ],
+    "http://schema.org/priceSpecification": [
+      {
+        "@id": "https://newcitygas.com/genid/1d9724876b76a9ab"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Réservation de table"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/event/sapian-219793/#event",
+    "@type": [
+      "http://schema.org/Event"
+    ],
+    "http://schema.org/startDate": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-01-16T22:00:00-05:00"
+      }
+    ],
+    "http://schema.org/endDate": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-01-17T03:00:00-05:00"
+      }
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://newcitygas.com/event/sapian-219793/"
+      }
+    ],
+    "http://schema.org/image": [
+      {
+        "@id": "https://newcitygas.com/wp-content/uploads/2026/12/BAZART_16_01_27_-SAPIAN_Square_1080x1080-1.jpg"
+      }
+    ],
+    "http://schema.org/offers": [
+      {
+        "@id": "https://newcitygas.com/genid/69153107110d7eb7"
+      },
+      {
+        "@id": "https://newcitygas.com/genid/b571d601e1ecefe6"
+      },
+      {
+        "@id": "https://newcitygas.com/genid/779da8717a271f6b"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://newcitygas.com/event/sapian-219793/"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Sapian, Mezz b2b Eviatar"
       }
     ],
     "http://schema.org/eventStatus": [
@@ -1377,6 +1582,440 @@
     ]
   },
   {
+    "@id": "https://newcitygas.com/event/korolova-219362/",
+    "https://ogp.me/ns#locale": [
+      {
+        "@language": "fr-ca",
+        "@value": "fr_CA"
+      }
+    ],
+    "https://ogp.me/ns#type": [
+      {
+        "@language": "fr-ca",
+        "@value": "article"
+      }
+    ],
+    "https://ogp.me/ns#locale:alternate": [
+      {
+        "@language": "fr-ca",
+        "@value": "en_US"
+      }
+    ],
+    "https://ogp.me/ns#title": [
+      {
+        "@language": "fr-ca",
+        "@value": "[DSTRKT] KOROLOVA » New City Gas"
+      }
+    ],
+    "https://ogp.me/ns#url": [
+      {
+        "@language": "fr-ca",
+        "@value": "https://newcitygas.com/event/korolova-219362/"
+      }
+    ],
+    "https://ogp.me/ns#site_name": [
+      {
+        "@language": "fr-ca",
+        "@value": "New City Gas"
+      }
+    ],
+    "article:publisher": [
+      {
+        "@language": "fr-ca",
+        "@value": "https://www.facebook.com/newcitygas"
+      }
+    ],
+    "article:section": [
+      {
+        "@language": "fr-ca",
+        "@value": "Spectacle"
+      }
+    ],
+    "https://ogp.me/ns#updated_time": [
+      {
+        "@language": "fr-ca",
+        "@value": "2026-12-22T10:25:44-05:00"
+      }
+    ],
+    "https://api.w.org/": [
+      {
+        "@id": "https://newcitygas.com/wp-json/"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/4b93db0a613e88d9",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://tixr.com/e/219362"
+      }
+    ],
+    "http://schema.org/price": [
+      {
+        "@language": "fr",
+        "@value": "25.00"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "fr",
+        "@value": "CAD"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Admission générale"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/45149cf8dc0ef422",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://tixr.com/e/219362"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "fr",
+        "@value": "CAD"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Billet VIP"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/57b35b998a549254",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://newcitygas.com/event/korolova-219362/#reservations"
+      }
+    ],
+    "http://schema.org/validFrom": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2026-12-22T10:25:28-05:00"
+      }
+    ],
+    "http://schema.org/priceSpecification": [
+      {
+        "@id": "https://newcitygas.com/genid/1d9724876b76a9ab"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Réservation de table"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/event/korolova-219362/#event",
+    "@type": [
+      "http://schema.org/Event"
+    ],
+    "http://schema.org/startDate": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-01-29T22:00:00-05:00"
+      }
+    ],
+    "http://schema.org/endDate": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-01-30T03:00:00-05:00"
+      }
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://newcitygas.com/event/korolova-219362/"
+      }
+    ],
+    "http://schema.org/image": [
+      {
+        "@id": "https://newcitygas.com/wp-content/uploads/2026/12/DSTRKT_2027-01-29_Square_1080x1080.jpg"
+      }
+    ],
+    "http://schema.org/offers": [
+      {
+        "@id": "https://newcitygas.com/genid/4b93db0a613e88d9"
+      },
+      {
+        "@id": "https://newcitygas.com/genid/45149cf8dc0ef422"
+      },
+      {
+        "@id": "https://newcitygas.com/genid/57b35b998a549254"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://newcitygas.com/event/korolova-219362/"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "[DSTRKT] KOROLOVA"
+      }
+    ],
+    "http://schema.org/eventStatus": [
+      {
+        "@id": "http://schema.org/EventScheduled"
+      }
+    ],
+    "http://schema.org/location": [
+      {
+        "@id": "https://newcitygas.com/place/new-city-gas"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/event/galantis-218790/",
+    "https://ogp.me/ns#locale": [
+      {
+        "@language": "fr-ca",
+        "@value": "fr_CA"
+      }
+    ],
+    "https://ogp.me/ns#type": [
+      {
+        "@language": "fr-ca",
+        "@value": "article"
+      }
+    ],
+    "https://ogp.me/ns#locale:alternate": [
+      {
+        "@language": "fr-ca",
+        "@value": "en_US"
+      }
+    ],
+    "https://ogp.me/ns#title": [
+      {
+        "@language": "fr-ca",
+        "@value": "Galantis » New City Gas"
+      }
+    ],
+    "https://ogp.me/ns#url": [
+      {
+        "@language": "fr-ca",
+        "@value": "https://newcitygas.com/event/galantis-218790/"
+      }
+    ],
+    "https://ogp.me/ns#site_name": [
+      {
+        "@language": "fr-ca",
+        "@value": "New City Gas"
+      }
+    ],
+    "article:publisher": [
+      {
+        "@language": "fr-ca",
+        "@value": "https://www.facebook.com/newcitygas"
+      }
+    ],
+    "article:section": [
+      {
+        "@language": "fr-ca",
+        "@value": "Spectacle"
+      }
+    ],
+    "https://ogp.me/ns#updated_time": [
+      {
+        "@language": "fr-ca",
+        "@value": "2026-12-16T16:03:07-05:00"
+      }
+    ],
+    "https://api.w.org/": [
+      {
+        "@id": "https://newcitygas.com/wp-json/"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/109bae0dd990f67a",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://tixr.com/e/218790"
+      }
+    ],
+    "http://schema.org/price": [
+      {
+        "@language": "fr",
+        "@value": "25.00"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "fr",
+        "@value": "CAD"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Admission générale"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/637eb12b2d3a9081",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://tixr.com/e/218790"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "fr",
+        "@value": "CAD"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Billet VIP"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/genid/70c21bcb8abbf11d",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://newcitygas.com/event/galantis-218790/#reservations"
+      }
+    ],
+    "http://schema.org/validFrom": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2026-12-16T16:03:04-05:00"
+      }
+    ],
+    "http://schema.org/priceSpecification": [
+      {
+        "@id": "https://newcitygas.com/genid/1d9724876b76a9ab"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Réservation de table"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
+    "@id": "https://newcitygas.com/event/galantis-218790/#event",
+    "@type": [
+      "http://schema.org/Event"
+    ],
+    "http://schema.org/startDate": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-01-30T22:00:00-05:00"
+      }
+    ],
+    "http://schema.org/endDate": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-02-01T03:00:00-05:00"
+      }
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://newcitygas.com/event/galantis-218790/"
+      }
+    ],
+    "http://schema.org/image": [
+      {
+        "@id": "https://newcitygas.com/wp-content/uploads/2026/12/NCG27_GALANTIS_Flyer_Square_1080x1080.jpg"
+      }
+    ],
+    "http://schema.org/offers": [
+      {
+        "@id": "https://newcitygas.com/genid/109bae0dd990f67a"
+      },
+      {
+        "@id": "https://newcitygas.com/genid/637eb12b2d3a9081"
+      },
+      {
+        "@id": "https://newcitygas.com/genid/70c21bcb8abbf11d"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://newcitygas.com/event/galantis-218790/"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "fr",
+        "@value": "Galantis"
+      }
+    ],
+    "http://schema.org/eventStatus": [
+      {
+        "@id": "http://schema.org/EventScheduled"
+      }
+    ],
+    "http://schema.org/location": [
+      {
+        "@id": "https://newcitygas.com/place/new-city-gas"
+      }
+    ]
+  },
+  {
     "@id": "https://newcitygas.com/event/robin-schulz-marten-horger-217447/",
     "https://ogp.me/ns#locale": [
       {
@@ -1551,7 +2190,7 @@
     ],
     "http://schema.org/image": [
       {
-        "@id": "https://newcitygas.com/wp-content/uploads/2026/12/NCG27_ROBINSCHULZ_Flyer_Square_1080x1080.jpg"
+        "@id": "https://newcitygas.com/wp-content/uploads/2026/12/NCG27_ROBINSCHULZ_Flyer_Square_1080x1080-2.jpg"
       }
     ],
     "http://schema.org/offers": [
@@ -1635,6 +2274,12 @@
       {
         "@language": "fr-ca",
         "@value": "Spectacle"
+      }
+    ],
+    "https://ogp.me/ns#updated_time": [
+      {
+        "@language": "fr-ca",
+        "@value": "2026-12-18T12:09:22-05:00"
       }
     ],
     "https://api.w.org/": [
@@ -1746,7 +2391,7 @@
     "http://schema.org/startDate": [
       {
         "@type": "http://schema.org/Date",
-        "@value": "2027-02-13T22:00:00-05:00"
+        "@value": "2027-02-13T21:00:00-05:00"
       }
     ],
     "http://schema.org/endDate": [
@@ -1846,6 +2491,12 @@
       {
         "@language": "fr-ca",
         "@value": "Spectacle"
+      }
+    ],
+    "https://ogp.me/ns#updated_time": [
+      {
+        "@language": "fr-ca",
+        "@value": "2026-12-15T17:40:07-05:00"
       }
     ],
     "https://api.w.org/": [
@@ -1973,7 +2624,7 @@
     ],
     "http://schema.org/image": [
       {
-        "@id": "https://newcitygas.com/wp-content/uploads/2026/12/Copy-of-1080x1080-Logos.jpg"
+        "@id": "https://newcitygas.com/wp-content/uploads/2026/12/1080x1080-Logos.jpg"
       }
     ],
     "http://schema.org/offers": [
@@ -2062,7 +2713,7 @@
     "https://ogp.me/ns#updated_time": [
       {
         "@language": "fr-ca",
-        "@value": "2026-09-22T12:57:00-04:00"
+        "@value": "2026-12-18T12:08:44-05:00"
       }
     ],
     "https://api.w.org/": [
@@ -2174,7 +2825,7 @@
     "http://schema.org/startDate": [
       {
         "@type": "http://schema.org/Date",
-        "@value": "2027-02-27T22:00:00-05:00"
+        "@value": "2027-02-27T21:00:00-05:00"
       }
     ],
     "http://schema.org/endDate": [
@@ -2385,7 +3036,7 @@
     "http://schema.org/startDate": [
       {
         "@type": "http://schema.org/Date",
-        "@value": "2027-03-13T22:00:00-05:00"
+        "@value": "2027-03-13T21:00:00-05:00"
       }
     ],
     "http://schema.org/endDate": [
