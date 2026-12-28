@@ -22,59 +22,6 @@
     ]
   },
   {
-    "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre",
-    "@type": [
-      "http://schema.org/Place"
-    ],
-    "http://schema.org/address": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre-address"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Berkeley Street Theatre"
-      }
-    ],
-    "http://schema.org/sameAs": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/K11-14"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre-address",
-    "@type": [
-      "http://schema.org/PostalAddress"
-    ],
-    "http://schema.org/addressCountry": [
-      {
-        "@value": "CA"
-      }
-    ],
-    "http://schema.org/addressLocality": [
-      {
-        "@value": "Toronto"
-      }
-    ],
-    "http://schema.org/addressRegion": [
-      {
-        "@value": "ON"
-      }
-    ],
-    "http://schema.org/postalCode": [
-      {
-        "@value": "M5A 2W3"
-      }
-    ],
-    "http://schema.org/streetAddress": [
-      {
-        "@value": "26 Berkeley Street"
-      }
-    ]
-  },
-  {
     "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre",
     "@type": [
       "http://schema.org/Place"
@@ -278,6 +225,28 @@
     "http://schema.org/streetAddress": [
       {
         "@value": "50 Tank House Lane"
+      }
+    ]
+  },
+  {
+    "@id": "https://www.crowstheatre.com/de/cache/apps/shows/1092/poster_CAB_DarkDay_1200x1200.jpg#ImageObject",
+    "@type": [
+      "http://schema.org/ImageObject"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://www.crowstheatre.com/de/cache/apps/shows/1092/poster_CAB_DarkDay_1200x1200.jpg"
+      }
+    ]
+  },
+  {
+    "@id": "https://www.crowstheatre.com/de/cache/apps/shows/1094/poster_Comedy_1200x1200.jpg#ImageObject",
+    "@type": [
+      "http://schema.org/ImageObject"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://www.crowstheatre.com/de/cache/apps/shows/1094/poster_Comedy_1200x1200.jpg"
       }
     ]
   },
@@ -5792,12 +5761,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/51201"
+        "@id": "https://www.crowstheatre.com/shows-events/a-german-life"
       }
     ]
   },
@@ -5872,7 +5841,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -5952,12 +5921,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/50805"
+        "@id": "https://www.crowstheatre.com/shows-events/a-german-life"
       }
     ]
   },
@@ -6032,12 +6001,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/50806"
+        "@id": "https://www.crowstheatre.com/shows-events/a-german-life"
       }
     ]
   },
@@ -6112,12 +6081,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/51203"
+        "@id": "https://www.crowstheatre.com/shows-events/a-german-life"
       }
     ]
   },
@@ -6192,12 +6161,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/50807"
+        "@id": "https://www.crowstheatre.com/shows-events/a-german-life"
       }
     ]
   },
@@ -6272,1052 +6241,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/LimitedAvailability"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/51202"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612151930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612151930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-15T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612151930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/LimitedAvailability"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/38809"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612161330",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612161330-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-16T13:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612161330-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/LimitedAvailability"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/39002"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612161930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612161930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-16T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612161930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/LimitedAvailability"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/38810"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612171930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612171930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-17T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612171930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/LimitedAvailability"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/38811"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612181930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612181930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-18T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612181930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/LimitedAvailability"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/38812"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612191330",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612191330-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-19T13:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612191330-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/LimitedAvailability"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/39003"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612191930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612191930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-19T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612191930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/LimitedAvailability"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/38813"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612201330",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612201330-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-20T13:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612201330-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/LimitedAvailability"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/39203"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612221930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612221930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-22T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612221930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/LimitedAvailability"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/38814"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612231330",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612231330-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-23T13:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612231330-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/39004"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612231930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612231930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-23T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612231930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/38815"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612271330",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612271330-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-27T13:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612271330-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/LimitedAvailability"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/39204"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612271930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A dark comedy about a cure with wicked fine print.\n\nIn this dark comedy from celebrated Canadian author Mona Awad, writer of the bestselling novels Bunny and We Love You, Bunny, magical realism takes centre stage.\n\nAfter a freak onstage accident ends her promising acting career, Miranda Fitch is left in chronic pain and reduced to directing student Shakespeare productions in a struggling university’s theatre department. But when three mysterious strangers offer a magical cure to her pain, she’s pulled into a surreal journey that pushes her to the brink of sanity.\n\nThe promise of relief comes with wicked fine print in this razor-sharp comedy about ambition, pain, and power. Maev Beaty – whose work has been seen across nine seasons with the Stratford Festival, in A24’s Beau Is Afraid, and in the award-winning production Secret Life of a Mother – stars in Governor General’s Award winner Erin Shields’ adaptation."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#guloien-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "All's Well"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612271930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-27T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/alls-well#202612271930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/LimitedAvailability"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/39401"
+        "@id": "https://www.crowstheatre.com/shows-events/a-german-life"
       }
     ]
   },
@@ -7392,7 +6321,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -7472,7 +6401,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -7552,7 +6481,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -7632,12 +6561,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/49803"
+        "@id": "https://www.crowstheatre.com/shows-events/alls-well"
       }
     ]
   },
@@ -7712,7 +6641,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -7792,7 +6721,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -7872,7 +6801,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -7952,7 +6881,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -8032,7 +6961,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -8192,7 +7121,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -8202,19 +7131,19 @@
     ]
   },
   {
-    "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas#202612172030",
+    "@id": "https://www.crowstheatre.com/shows-events/comedy-at-crows#202701292030",
     "@type": [
       "http://schema.org/Event"
     ],
     "http://schema.org/additionalType": [
       {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
+        "@id": "http://kg.artsdata.ca/resource/ComedyPerformance"
       }
     ],
     "http://schema.org/description": [
       {
         "@language": "en",
-        "@value": "Gather around the piano for Crow’s Christmas Cabaret! An evening of holiday classics hosted by Julian De Zotti, with performances by Tess Benger (Kimberley Akimbo, Sweeney Todd) and Vanessa Sears (Natasha, Pierre & The Great Comet of 1812, & Juliet), and musical arrangements and accompaniment by James Smith.\n\nExpect beloved Christmas classics, raucous singalongs, stiff cocktails, a little holiday mischief and plenty of salty banter.\n\nCome ready to sing, celebrate, and raise a glass to the season."
+        "@value": "The best of Toronto's comedy superstars land at Crow's in a premium stand-up showcase featuring today’s most dynamic comic voices. Comedy at Crow's programming by Mark Selby."
       }
     ],
     "http://schema.org/eventAttendanceMode": [
@@ -8229,7 +7158,7 @@
     ],
     "http://schema.org/image": [
       {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/2026.27%20Cabaret/CAB_Christmas_2400x1350a.jpg#ImageObject"
+        "@id": "https://www.crowstheatre.com/de/cache/apps/shows/1094/poster_Comedy_1200x1200.jpg#ImageObject"
       }
     ],
     "http://schema.org/location": [
@@ -8240,12 +7169,12 @@
     "http://schema.org/name": [
       {
         "@language": "en",
-        "@value": "Crow's Christmas Cabaret"
+        "@value": "Comedy at Crow's"
       }
     ],
     "http://schema.org/offers": [
       {
-        "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas#202612172030-offer"
+        "@id": "https://www.crowstheatre.com/shows-events/comedy-at-crows#202701292030-offer"
       }
     ],
     "http://schema.org/organizer": [
@@ -8256,17 +7185,17 @@
     "http://schema.org/startDate": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-17T20:30:00-05:00"
+        "@value": "2027-01-29T20:30:00-05:00"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas"
+        "@id": "https://www.crowstheatre.com/shows-events/comedy-at-crows"
       }
     ]
   },
   {
-    "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas#202612172030-offer",
+    "@id": "https://www.crowstheatre.com/shows-events/comedy-at-crows#202701292030-offer",
     "@type": [
       "http://schema.org/Offer"
     ],
@@ -8277,24 +7206,24 @@
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/49401"
+        "@id": "https://www.crowstheatre.com/cart/show/42601"
       }
     ]
   },
   {
-    "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas#202612182030",
+    "@id": "https://www.crowstheatre.com/shows-events/dark-day-cabarets#202701252030",
     "@type": [
       "http://schema.org/Event"
     ],
     "http://schema.org/additionalType": [
       {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
+        "@id": "http://kg.artsdata.ca/resource/MusicPerformance"
       }
     ],
     "http://schema.org/description": [
       {
         "@language": "en",
-        "@value": "Gather around the piano for Crow’s Christmas Cabaret! An evening of holiday classics hosted by Julian De Zotti, with performances by Tess Benger (Kimberley Akimbo, Sweeney Todd) and Vanessa Sears (Natasha, Pierre & The Great Comet of 1812, & Juliet), and musical arrangements and accompaniment by James Smith.\n\nExpect beloved Christmas classics, raucous singalongs, stiff cocktails, a little holiday mischief and plenty of salty banter.\n\nCome ready to sing, celebrate, and raise a glass to the season."
+        "@value": "After a year on hiatus, Icarus' Dark Day Cabaret Series makes its return at Crow's Cabaret! Each night features a new lineup of five professional Music Theatre performers from around Toronto, complete with a wicked three-piece jazz band. Dark Days are a rowdy celebration of the performers who have to practise day in and out for that one gig, and played to sold out audiences for two years across Toronto before finding their home at Crow's.\n\nEach month has a brand-new lineup of singers, so no two cabarets are the same. Come to laugh, yell, and hear some incredible music!\n\n▶︎ Watch the video trailer: https://www.youtube.com/shorts/6BLxh1y2m2U"
       }
     ],
     "http://schema.org/eventAttendanceMode": [
@@ -8309,7 +7238,7 @@
     ],
     "http://schema.org/image": [
       {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/2026.27%20Cabaret/CAB_Christmas_2400x1350a.jpg#ImageObject"
+        "@id": "https://www.crowstheatre.com/de/cache/apps/shows/1092/poster_CAB_DarkDay_1200x1200.jpg#ImageObject"
       }
     ],
     "http://schema.org/location": [
@@ -8320,12 +7249,12 @@
     "http://schema.org/name": [
       {
         "@language": "en",
-        "@value": "Crow's Christmas Cabaret"
+        "@value": "Dark Day Cabarets"
       }
     ],
     "http://schema.org/offers": [
       {
-        "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas#202612182030-offer"
+        "@id": "https://www.crowstheatre.com/shows-events/dark-day-cabarets#202701252030-offer"
       }
     ],
     "http://schema.org/organizer": [
@@ -8336,17 +7265,17 @@
     "http://schema.org/startDate": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-18T20:30:00-05:00"
+        "@value": "2027-01-25T20:30:00-05:00"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas"
+        "@id": "https://www.crowstheatre.com/shows-events/dark-day-cabarets"
       }
     ]
   },
   {
-    "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas#202612182030-offer",
+    "@id": "https://www.crowstheatre.com/shows-events/dark-day-cabarets#202701252030-offer",
     "@type": [
       "http://schema.org/Offer"
     ],
@@ -8357,87 +7286,7 @@
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/49402"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas#202612192030",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Gather around the piano for Crow’s Christmas Cabaret! An evening of holiday classics hosted by Julian De Zotti, with performances by Tess Benger (Kimberley Akimbo, Sweeney Todd) and Vanessa Sears (Natasha, Pierre & The Great Comet of 1812, & Juliet), and musical arrangements and accompaniment by James Smith.\n\nExpect beloved Christmas classics, raucous singalongs, stiff cocktails, a little holiday mischief and plenty of salty banter.\n\nCome ready to sing, celebrate, and raise a glass to the season."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/2026.27%20Cabaret/CAB_Christmas_2400x1350a.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#nada-ristich-studio-gallery"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Crow's Christmas Cabaret"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas#202612192030-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-19T20:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/crows-cabaret-christmas#202612192030-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/cart/show/49403"
+        "@id": "https://www.crowstheatre.com/cart/show/52601"
       }
     ]
   },
@@ -11726,7 +10575,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -13166,12 +12015,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/LimitedAvailability"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/29001"
+        "@id": "https://www.crowstheatre.com/shows-events/laura-secords-thing"
       }
     ]
   },
@@ -13326,12 +12175,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/LimitedAvailability"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/29002"
+        "@id": "https://www.crowstheatre.com/shows-events/laura-secords-thing"
       }
     ]
   },
@@ -13486,12 +12335,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/LimitedAvailability"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/29004"
+        "@id": "https://www.crowstheatre.com/shows-events/laura-secords-thing"
       }
     ]
   },
@@ -13806,12 +12655,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/LimitedAvailability"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/33001"
+        "@id": "https://www.crowstheatre.com/shows-events/laura-secords-thing"
       }
     ]
   },
@@ -14846,7 +13695,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -15096,886 +13945,6 @@
     ]
   },
   {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612151930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Last season’s sold-out hit returns.\n\nThis production is performed at Canadian Stage’s Berkeley Street Theatre (26 Berkeley Street).\n\nAfter a record-breaking, sold-out run at Crow’s last season, Rogers v. Rogers returns for a limited run at Canadian Stage.\n\nTelecom tycoon Ted Rogers built an empire by turning Canada’s airwaves into cash. Now his son Edward, long dismissed by his father, is fighting for control of the family business. Meanwhile, shrewd public servant Matthew Boswell is determined to derail Rogers’ multibillion-dollar takeover of Shaw Communications.\n\nInspired by one of the most dramatic boardroom showdowns in Canadian history, this riveting drama examines the price of pushing back, the unraveling bonds of kin, and the legacy that money can – and cannot – buy.\n\nFrom award-winning playwright Michael Healey, writer of The Master Plan and The Drawer Boy, comes a story of outsized ambition, personal grudges, and corporate power. Rogers v. Rogers is performed by acclaimed stage actor Tom Rooney, whose celebrated work includes Crow’s productions of Fifteen Dogs and Uncle Vanya."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Rogers v. Rogers"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612151930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-15T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612151930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://my.canadianstage.com/9693/10071"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612161300",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Last season’s sold-out hit returns.\n\nThis production is performed at Canadian Stage’s Berkeley Street Theatre (26 Berkeley Street).\n\nAfter a record-breaking, sold-out run at Crow’s last season, Rogers v. Rogers returns for a limited run at Canadian Stage.\n\nTelecom tycoon Ted Rogers built an empire by turning Canada’s airwaves into cash. Now his son Edward, long dismissed by his father, is fighting for control of the family business. Meanwhile, shrewd public servant Matthew Boswell is determined to derail Rogers’ multibillion-dollar takeover of Shaw Communications.\n\nInspired by one of the most dramatic boardroom showdowns in Canadian history, this riveting drama examines the price of pushing back, the unraveling bonds of kin, and the legacy that money can – and cannot – buy.\n\nFrom award-winning playwright Michael Healey, writer of The Master Plan and The Drawer Boy, comes a story of outsized ambition, personal grudges, and corporate power. Rogers v. Rogers is performed by acclaimed stage actor Tom Rooney, whose celebrated work includes Crow’s productions of Fifteen Dogs and Uncle Vanya."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Rogers v. Rogers"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612161300-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-16T13:00:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612161300-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://my.canadianstage.com/9693/10073"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612161930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Last season’s sold-out hit returns.\n\nThis production is performed at Canadian Stage’s Berkeley Street Theatre (26 Berkeley Street).\n\nAfter a record-breaking, sold-out run at Crow’s last season, Rogers v. Rogers returns for a limited run at Canadian Stage.\n\nTelecom tycoon Ted Rogers built an empire by turning Canada’s airwaves into cash. Now his son Edward, long dismissed by his father, is fighting for control of the family business. Meanwhile, shrewd public servant Matthew Boswell is determined to derail Rogers’ multibillion-dollar takeover of Shaw Communications.\n\nInspired by one of the most dramatic boardroom showdowns in Canadian history, this riveting drama examines the price of pushing back, the unraveling bonds of kin, and the legacy that money can – and cannot – buy.\n\nFrom award-winning playwright Michael Healey, writer of The Master Plan and The Drawer Boy, comes a story of outsized ambition, personal grudges, and corporate power. Rogers v. Rogers is performed by acclaimed stage actor Tom Rooney, whose celebrated work includes Crow’s productions of Fifteen Dogs and Uncle Vanya."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Rogers v. Rogers"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612161930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-16T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612161930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://my.canadianstage.com/9693/10072"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612171930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Last season’s sold-out hit returns.\n\nThis production is performed at Canadian Stage’s Berkeley Street Theatre (26 Berkeley Street).\n\nAfter a record-breaking, sold-out run at Crow’s last season, Rogers v. Rogers returns for a limited run at Canadian Stage.\n\nTelecom tycoon Ted Rogers built an empire by turning Canada’s airwaves into cash. Now his son Edward, long dismissed by his father, is fighting for control of the family business. Meanwhile, shrewd public servant Matthew Boswell is determined to derail Rogers’ multibillion-dollar takeover of Shaw Communications.\n\nInspired by one of the most dramatic boardroom showdowns in Canadian history, this riveting drama examines the price of pushing back, the unraveling bonds of kin, and the legacy that money can – and cannot – buy.\n\nFrom award-winning playwright Michael Healey, writer of The Master Plan and The Drawer Boy, comes a story of outsized ambition, personal grudges, and corporate power. Rogers v. Rogers is performed by acclaimed stage actor Tom Rooney, whose celebrated work includes Crow’s productions of Fifteen Dogs and Uncle Vanya."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Rogers v. Rogers"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612171930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-17T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612171930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://my.canadianstage.com/9693/10074"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612181930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Last season’s sold-out hit returns.\n\nThis production is performed at Canadian Stage’s Berkeley Street Theatre (26 Berkeley Street).\n\nAfter a record-breaking, sold-out run at Crow’s last season, Rogers v. Rogers returns for a limited run at Canadian Stage.\n\nTelecom tycoon Ted Rogers built an empire by turning Canada’s airwaves into cash. Now his son Edward, long dismissed by his father, is fighting for control of the family business. Meanwhile, shrewd public servant Matthew Boswell is determined to derail Rogers’ multibillion-dollar takeover of Shaw Communications.\n\nInspired by one of the most dramatic boardroom showdowns in Canadian history, this riveting drama examines the price of pushing back, the unraveling bonds of kin, and the legacy that money can – and cannot – buy.\n\nFrom award-winning playwright Michael Healey, writer of The Master Plan and The Drawer Boy, comes a story of outsized ambition, personal grudges, and corporate power. Rogers v. Rogers is performed by acclaimed stage actor Tom Rooney, whose celebrated work includes Crow’s productions of Fifteen Dogs and Uncle Vanya."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Rogers v. Rogers"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612181930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-18T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612181930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://my.canadianstage.com/9693/10075"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612191400",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Last season’s sold-out hit returns.\n\nThis production is performed at Canadian Stage’s Berkeley Street Theatre (26 Berkeley Street).\n\nAfter a record-breaking, sold-out run at Crow’s last season, Rogers v. Rogers returns for a limited run at Canadian Stage.\n\nTelecom tycoon Ted Rogers built an empire by turning Canada’s airwaves into cash. Now his son Edward, long dismissed by his father, is fighting for control of the family business. Meanwhile, shrewd public servant Matthew Boswell is determined to derail Rogers’ multibillion-dollar takeover of Shaw Communications.\n\nInspired by one of the most dramatic boardroom showdowns in Canadian history, this riveting drama examines the price of pushing back, the unraveling bonds of kin, and the legacy that money can – and cannot – buy.\n\nFrom award-winning playwright Michael Healey, writer of The Master Plan and The Drawer Boy, comes a story of outsized ambition, personal grudges, and corporate power. Rogers v. Rogers is performed by acclaimed stage actor Tom Rooney, whose celebrated work includes Crow’s productions of Fifteen Dogs and Uncle Vanya."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Rogers v. Rogers"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612191400-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-19T14:00:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612191400-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://my.canadianstage.com/9693/10077"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612191930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Last season’s sold-out hit returns.\n\nThis production is performed at Canadian Stage’s Berkeley Street Theatre (26 Berkeley Street).\n\nAfter a record-breaking, sold-out run at Crow’s last season, Rogers v. Rogers returns for a limited run at Canadian Stage.\n\nTelecom tycoon Ted Rogers built an empire by turning Canada’s airwaves into cash. Now his son Edward, long dismissed by his father, is fighting for control of the family business. Meanwhile, shrewd public servant Matthew Boswell is determined to derail Rogers’ multibillion-dollar takeover of Shaw Communications.\n\nInspired by one of the most dramatic boardroom showdowns in Canadian history, this riveting drama examines the price of pushing back, the unraveling bonds of kin, and the legacy that money can – and cannot – buy.\n\nFrom award-winning playwright Michael Healey, writer of The Master Plan and The Drawer Boy, comes a story of outsized ambition, personal grudges, and corporate power. Rogers v. Rogers is performed by acclaimed stage actor Tom Rooney, whose celebrated work includes Crow’s productions of Fifteen Dogs and Uncle Vanya."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Rogers v. Rogers"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612191930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-19T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612191930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://my.canadianstage.com/9693/10076"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612201400",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Last season’s sold-out hit returns.\n\nThis production is performed at Canadian Stage’s Berkeley Street Theatre (26 Berkeley Street).\n\nAfter a record-breaking, sold-out run at Crow’s last season, Rogers v. Rogers returns for a limited run at Canadian Stage.\n\nTelecom tycoon Ted Rogers built an empire by turning Canada’s airwaves into cash. Now his son Edward, long dismissed by his father, is fighting for control of the family business. Meanwhile, shrewd public servant Matthew Boswell is determined to derail Rogers’ multibillion-dollar takeover of Shaw Communications.\n\nInspired by one of the most dramatic boardroom showdowns in Canadian history, this riveting drama examines the price of pushing back, the unraveling bonds of kin, and the legacy that money can – and cannot – buy.\n\nFrom award-winning playwright Michael Healey, writer of The Master Plan and The Drawer Boy, comes a story of outsized ambition, personal grudges, and corporate power. Rogers v. Rogers is performed by acclaimed stage actor Tom Rooney, whose celebrated work includes Crow’s productions of Fifteen Dogs and Uncle Vanya."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Rogers v. Rogers"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612201400-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-20T14:00:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612201400-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://my.canadianstage.com/9693/10078"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612221930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Last season’s sold-out hit returns.\n\nThis production is performed at Canadian Stage’s Berkeley Street Theatre (26 Berkeley Street).\n\nAfter a record-breaking, sold-out run at Crow’s last season, Rogers v. Rogers returns for a limited run at Canadian Stage.\n\nTelecom tycoon Ted Rogers built an empire by turning Canada’s airwaves into cash. Now his son Edward, long dismissed by his father, is fighting for control of the family business. Meanwhile, shrewd public servant Matthew Boswell is determined to derail Rogers’ multibillion-dollar takeover of Shaw Communications.\n\nInspired by one of the most dramatic boardroom showdowns in Canadian history, this riveting drama examines the price of pushing back, the unraveling bonds of kin, and the legacy that money can – and cannot – buy.\n\nFrom award-winning playwright Michael Healey, writer of The Master Plan and The Drawer Boy, comes a story of outsized ambition, personal grudges, and corporate power. Rogers v. Rogers is performed by acclaimed stage actor Tom Rooney, whose celebrated work includes Crow’s productions of Fifteen Dogs and Uncle Vanya."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Rogers v. Rogers"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612221930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-22T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612221930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://my.canadianstage.com/9693/10079"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612231300",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Last season’s sold-out hit returns.\n\nThis production is performed at Canadian Stage’s Berkeley Street Theatre (26 Berkeley Street).\n\nAfter a record-breaking, sold-out run at Crow’s last season, Rogers v. Rogers returns for a limited run at Canadian Stage.\n\nTelecom tycoon Ted Rogers built an empire by turning Canada’s airwaves into cash. Now his son Edward, long dismissed by his father, is fighting for control of the family business. Meanwhile, shrewd public servant Matthew Boswell is determined to derail Rogers’ multibillion-dollar takeover of Shaw Communications.\n\nInspired by one of the most dramatic boardroom showdowns in Canadian history, this riveting drama examines the price of pushing back, the unraveling bonds of kin, and the legacy that money can – and cannot – buy.\n\nFrom award-winning playwright Michael Healey, writer of The Master Plan and The Drawer Boy, comes a story of outsized ambition, personal grudges, and corporate power. Rogers v. Rogers is performed by acclaimed stage actor Tom Rooney, whose celebrated work includes Crow’s productions of Fifteen Dogs and Uncle Vanya."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Rogers v. Rogers"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612231300-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-23T13:00:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612231300-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://my.canadianstage.com/9693/10081"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612231930",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/additionalType": [
-      {
-        "@id": "http://kg.artsdata.ca/resource/TheatrePerformance"
-      }
-    ],
-    "http://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "Last season’s sold-out hit returns.\n\nThis production is performed at Canadian Stage’s Berkeley Street Theatre (26 Berkeley Street).\n\nAfter a record-breaking, sold-out run at Crow’s last season, Rogers v. Rogers returns for a limited run at Canadian Stage.\n\nTelecom tycoon Ted Rogers built an empire by turning Canada’s airwaves into cash. Now his son Edward, long dismissed by his father, is fighting for control of the family business. Meanwhile, shrewd public servant Matthew Boswell is determined to derail Rogers’ multibillion-dollar takeover of Shaw Communications.\n\nInspired by one of the most dramatic boardroom showdowns in Canadian history, this riveting drama examines the price of pushing back, the unraveling bonds of kin, and the legacy that money can – and cannot – buy.\n\nFrom award-winning playwright Michael Healey, writer of The Master Plan and The Drawer Boy, comes a story of outsized ambition, personal grudges, and corporate power. Rogers v. Rogers is performed by acclaimed stage actor Tom Rooney, whose celebrated work includes Crow’s productions of Fifteen Dogs and Uncle Vanya."
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://www.crowstheatre.com/about/our-venues#berkeley-street-theatre"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Rogers v. Rogers"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612231930-offer"
-      }
-    ],
-    "http://schema.org/organizer": [
-      {
-        "@id": "https://www.crowstheatre.com/#organization"
-      }
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
-        "@value": "2026-12-23T19:30:00-05:00"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/shows-events/rogers-v-rogers-2026#202612231930-offer",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://my.canadianstage.com/9693/10080"
-      }
-    ]
-  },
-  {
     "@id": "https://www.crowstheatre.com/shows-events/the-fishermen#202703022000",
     "@type": [
       "http://schema.org/Event"
@@ -16046,12 +14015,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/SoldOut"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/shows-events/the-fishermen"
+        "@id": "https://www.crowstheatre.com/cart/show/30202"
       }
     ]
   },
@@ -16366,12 +14335,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/LimitedAvailability"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/30801"
+        "@id": "https://www.crowstheatre.com/shows-events/the-fishermen"
       }
     ]
   },
@@ -17006,7 +14975,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -17166,7 +15135,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -18206,7 +16175,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -18446,12 +16415,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/LimitedAvailability"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/29807"
+        "@id": "https://www.crowstheatre.com/shows-events/the-ghosts-of-mariupol"
       }
     ]
   },
@@ -18766,12 +16735,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/LimitedAvailability"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/31404"
+        "@id": "https://www.crowstheatre.com/shows-events/the-ghosts-of-mariupol"
       }
     ]
   },
@@ -19086,12 +17055,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/LimitedAvailability"
+        "@id": "http://schema.org/SoldOut"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/cart/show/31405"
+        "@id": "https://www.crowstheatre.com/shows-events/the-ghosts-of-mariupol"
       }
     ]
   },
@@ -19166,12 +17135,12 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/SoldOut"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
       {
-        "@id": "https://www.crowstheatre.com/shows-events/the-ghosts-of-mariupol"
+        "@id": "https://www.crowstheatre.com/cart/show/31604"
       }
     ]
   },
@@ -20366,7 +18335,7 @@
     ],
     "http://schema.org/availability": [
       {
-        "@id": "http://schema.org/InStock"
+        "@id": "http://schema.org/LimitedAvailability"
       }
     ],
     "http://schema.org/url": [
@@ -23107,17 +21076,6 @@
     ]
   },
   {
-    "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg#ImageObject",
-    "@type": [
-      "http://schema.org/ImageObject"
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/04%20ROGERS%20V.%20ROGERS/ROG_2400x1350_centre.jpg"
-      }
-    ]
-  },
-  {
     "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/05%20ALL%27S%20WELL/ALW_2400x1350_centre.jpg#ImageObject",
     "@type": [
       "http://schema.org/ImageObject"
@@ -23213,17 +21171,6 @@
     "http://schema.org/url": [
       {
         "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/12%20DESIGN%20FOR%20LIVING/DFL_2400x1350_centre.jpg"
-      }
-    ]
-  },
-  {
-    "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/2026.27%20Cabaret/CAB_Christmas_2400x1350a.jpg#ImageObject",
-    "@type": [
-      "http://schema.org/ImageObject"
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.crowstheatre.com/uploads/2026.27%20Season/2026.27%20Cabaret/CAB_Christmas_2400x1350a.jpg"
       }
     ]
   }
