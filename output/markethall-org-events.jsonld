@@ -27,7 +27,7 @@
     ]
   },
   {
-    "@id": "https://markethall.org/genid/ff6221e9fb0e76d1",
+    "@id": "https://markethall.org/genid/5d3046a537da87c8",
     "@type": [
       "http://schema.org/Blog"
     ],
@@ -37,6 +37,9 @@
       }
     ],
     "http://schema.org/blogPost": [
+      {
+        "@id": "https://markethall.org/genid/ea3b36903f444486"
+      },
       {
         "@id": "https://markethall.org/genid/8454849b7b7ce9f2"
       },
@@ -206,6 +209,30 @@
       {
         "@language": "en",
         "@value": "Events"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/ea3b36903f444486",
+    "@type": [
+      "http://schema.org/BlogPosting"
+    ],
+    "http://schema.org/datePublished": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-03-21"
+      }
+    ],
+    "http://schema.org/headline": [
+      {
+        "@language": "en",
+        "@value": "The Great Canadian Fiddle Show"
+      }
+    ],
+    "http://schema.org/description": [
+      {
+        "@language": "en",
+        "@value": "The Great Canadian Fiddle Show doesn’t just preserve Canada’s musical heritage, it lights the thing on fire and sends it dancing across the stage. Built around the deep-rooted traditions of fiddling and step dance, this high-energy production takes audiences on a coast-to-coast trip through Canada&#"
       }
     ]
   },
@@ -1482,6 +1509,99 @@
     ]
   },
   {
+    "@id": "https://markethall.org/genid/dcc412e289d53925",
+    "@type": [
+      "http://schema.org/Event"
+    ],
+    "http://schema.org/startDate": [
+      {
+        "@type": "http://schema.org/Date",
+        "@value": "2027-03-21T19:00:00.000Z"
+      }
+    ],
+    "http://schema.org/location": [
+      {
+        "@id": "https://markethall.org/genid/74241615b98743f8"
+      }
+    ],
+    "http://schema.org/image": [
+      {
+        "@id": "https://static.tixr.com/static/images/external/img/221b0a16-4bbd-4697-82e0-900533481839.jpg"
+      }
+    ],
+    "http://schema.org/offers": [
+      {
+        "@id": "https://markethall.org/genid/7da070a69b31d4ea"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://markethall.org/events"
+      }
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://markethall.org/events"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "The Great Canadian Fiddle Show"
+      }
+    ],
+    "http://schema.org/eventStatus": [
+      {
+        "@id": "http://schema.org/EventScheduled"
+      }
+    ],
+    "http://schema.org/eventAttendanceMode": [
+      {
+        "@id": "http://schema.org/OfflineEventAttendanceMode"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/74241615b98743f8",
+    "@type": [
+      "http://schema.org/Place"
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Market Hall Performing Arts Centre"
+      }
+    ]
+  },
+  {
+    "@id": "https://markethall.org/genid/7da070a69b31d4ea",
+    "@type": [
+      "http://schema.org/Offer"
+    ],
+    "http://schema.org/url": [
+      {
+        "@id": "https://www.tixr.com/groups/markethall/events/the-great-canadian-fiddle-show-219954"
+      }
+    ],
+    "http://schema.org/price": [
+      {
+        "@language": "en",
+        "@value": "45.49"
+      }
+    ],
+    "http://schema.org/priceCurrency": [
+      {
+        "@language": "en",
+        "@value": "USD"
+      }
+    ],
+    "http://schema.org/availability": [
+      {
+        "@id": "http://schema.org/InStock"
+      }
+    ]
+  },
+  {
     "@id": "https://markethall.org/genid/d255fb451e2c4702",
     "@type": [
       "http://schema.org/Event"
@@ -1536,18 +1656,6 @@
     "http://schema.org/eventAttendanceMode": [
       {
         "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ]
-  },
-  {
-    "@id": "https://markethall.org/genid/74241615b98743f8",
-    "@type": [
-      "http://schema.org/Place"
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Market Hall Performing Arts Centre"
       }
     ]
   },
@@ -3644,87 +3752,6 @@
       {
         "@language": "en",
         "@value": "60.87"
-      }
-    ],
-    "http://schema.org/priceCurrency": [
-      {
-        "@language": "en",
-        "@value": "USD"
-      }
-    ],
-    "http://schema.org/availability": [
-      {
-        "@id": "http://schema.org/InStock"
-      }
-    ]
-  },
-  {
-    "@id": "https://markethall.org/genid/745e5f6a6e9f68c7",
-    "@type": [
-      "http://schema.org/Event"
-    ],
-    "http://schema.org/startDate": [
-      {
-        "@type": "http://schema.org/Date",
-        "@value": "2027-02-18T00:30:00.000Z"
-      }
-    ],
-    "http://schema.org/location": [
-      {
-        "@id": "https://markethall.org/genid/74241615b98743f8"
-      }
-    ],
-    "http://schema.org/image": [
-      {
-        "@id": "https://static.tixr.com/static/images/external/img/87811362-3718-409f-b7ac-933ab3022b72.jpg"
-      }
-    ],
-    "http://schema.org/offers": [
-      {
-        "@id": "https://markethall.org/genid/cd0558dd391790d0"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://markethall.org/events"
-      }
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://markethall.org/events"
-      }
-    ],
-    "http://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "MIDDLE RAGED Sketch Comedy"
-      }
-    ],
-    "http://schema.org/eventStatus": [
-      {
-        "@id": "http://schema.org/EventScheduled"
-      }
-    ],
-    "http://schema.org/eventAttendanceMode": [
-      {
-        "@id": "http://schema.org/OfflineEventAttendanceMode"
-      }
-    ]
-  },
-  {
-    "@id": "https://markethall.org/genid/cd0558dd391790d0",
-    "@type": [
-      "http://schema.org/Offer"
-    ],
-    "http://schema.org/url": [
-      {
-        "@id": "https://www.tixr.com/groups/markethall/events/middle-raged-sketch-comedy-214310"
-      }
-    ],
-    "http://schema.org/price": [
-      {
-        "@language": "en",
-        "@value": "50"
       }
     ],
     "http://schema.org/priceCurrency": [
